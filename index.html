@@ -769,7 +769,7 @@ ol.ranks li.on{border-color:var(--ink);background:var(--ink);color:#fffcf5}ol.ra
 <div class="wrap">
 <div class="hero2">
 <div>
-<h1 id="heroH">Future-proof your health <mark>between lectures.</mark></h1>
+<h1 id="heroH">Understand cancer. Take charge of your health.</h1>
 <p class="lede" id="heroL" style="margin-top:12px">Up to half of all cancers can be prevented by everyday habits. Build yours in 4 small steps.</p>
 <div class="ctas"><a class="btn y" id="heroCta" href="#quiz">Start the 2-minute quiz</a></div>
 </div>
@@ -1303,7 +1303,7 @@ $('#mProg').textContent=n+' of 4 done';
 const cta=$('#heroCta');if(!S.persona){cta.textContent='Start the 2-minute quiz';cta.href='#quiz'}else if(nx){cta.textContent='Next: '+nx[1].toLowerCase()+' →';cta.href='#'+nx[0]}else{cta.textContent='Go to today\'s quests';cta.href='#quests'}
 
 const p=S.persona&&PER[S.persona],art=$('#heroArt');
-$('.hero2').classList.toggle('ret',!!p);$('#heroH').innerHTML=p?'Welcome back! <mark>Keep it going.</mark>':'Future-proof your health <mark>between lectures.</mark>';$('#heroL').textContent=p?(nx?'Your next step is ready below.':'All 4 steps done. Keep your daily quests going!'):'Up to half of all cancers can be prevented by everyday habits. Build yours in 4 small steps.';
+$('.hero2').classList.toggle('ret',!!p);$('#heroH').innerHTML=p?'Welcome back! <mark>Keep it going.</mark>':'Understand cancer. Take charge of your health.';$('#heroL').textContent=p?(nx?'Your next step is ready below.':'All 4 steps done. Keep your daily quests going!'):'Up to half of all cancers can be prevented by everyday habits. Build yours in 4 small steps.';
 if(p){if(art.dataset.p!==S.persona+'|'+wearing()){art.dataset.p=S.persona+'|'+wearing();art.innerHTML='<div class="perhero"><span class="mas">'+dressed(p.m,wearing())+'</span><div class="bub2"><span class="small">You are…</span><b>'+p.n.replace('The ','')+'</b><span>I\'m '+BUD[p.m].n+', your buddy. Tap me in the top corner for fun facts!</span><a href="#quiz" class="lnk">See your result</a></div></div>'}}
 else if(art.dataset.p){delete art.dataset.p;art.innerHTML='<div class="crewrow">'+CREWHTML+'</div>'}
 const i=lvOf(S.xp),nxl=LV[i+1],pct=nxl?Math.round((S.xp-LV[i][0])/(nxl[0]-LV[i][0])*100):100,st=streak();
