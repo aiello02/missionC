@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fffcf5">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mission C">
+<title>Mission C</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE friendly sketchbook for 17–25s: hand-drawn ink, watercolour washes, mascots everywhere, calm to read
+   IDEA a mission with 4 steps; Home is a personal dashboard that always shows what to do next
+   PICTURE the dashboard: mission checklist, stat tiles, today's quests and a "click me" fact card, with the mascot crew
+   COLOUR paper white, ink, washes of yellow, mint, peach, pink, lavender; yellow is kept for the next action
+   TYPE Shantell Sans handwriting for big headings, numbers and tags; Nunito for anything people read
+   LAYOUT desktop: top tabs and two-column pages; phone: bottom tab bar, one column, Nimbus in the header */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffcf5,#1c1a17);--ink:light-dark(#24201d,#f5f0e8);--mut:light-dark(#5c534c,#c4bbb1);--card:light-dark(#ffffff,#2a2621);
+--paper:light-dark(#fdf5e4,#25211c);--line:light-dark(#e3d8c6,#433b34);--dk:#24201d;
+--y:#ffd45c;--yw:light-dark(#ffe58f,#6b5a1e);--gw:light-dark(#b4ecd0,#1f5a40);--lw:light-dark(#ddcdfb,#46386e);--ow:light-dark(#ffd2a3,#6d4521);--pw:light-dark(#ffc8d2,#6b2f3b);
+--stamp:light-dark(#5b35c9,#c9b3f5);
+--lav:#cdb4f0;--lavd:#9b74f0;--cov:#b08ff5;--sun:#ffc93c;--coral:#ff7a59;--corall:#ffa585;--corald:#d9532f;--teal:#2bb3a8;--teald:#17877e;--pink:#f2a7b8;
+--hf:'Shantell Sans',Nunito,system-ui,sans-serif;
+--r1:255px 18px 225px 18px/18px 225px 18px 255px;--r2:14px 30px 16px 28px/28px 14px 30px 16px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.hand{font-family:var(--hf);font-weight:700;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.4vw,56px);line-height:1.04}
+h2{font-size:clamp(26px,3.2vw,36px);display:table;padding:0 8px;margin:0 0 8px -8px;background:linear-gradient(transparent 52%,var(--wash,var(--yw)) 52% 90%,transparent 90%)}
+h3{font:800 19px/1.25 Nunito,system-ui,sans-serif;margin:0}
+p{margin:0 0 12px;max-width:66ch}
+a{color:inherit}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(4vw,16px);position:relative;z-index:1}
+.lede{font-size:17px;color:var(--mut);margin-bottom:0}
+.small{font-size:14px;color:var(--mut)}
+.chip{display:inline-flex;align-items:center;gap:6px;font:600 15px/1 var(--hf);padding:5px 12px;border:2px solid var(--ink);border-radius:var(--r2);background:var(--paper);white-space:nowrap}
+:focus-visible{outline:3px dashed var(--stamp);outline-offset:3px}
+/* header */
+header.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:2.5px solid var(--ink);padding-top:env(safe-area-inset-top,0px)}
+header.top .wrap{display:flex;align-items:center;gap:12px;padding-block:8px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;flex:none;min-height:44px}
+.brand svg{width:36px;height:36px}
+.brand b{font:600 25px/1 var(--hf)}
+.tabs{display:flex;gap:4px;flex:1 1 auto;justify-content:center}
+.tabs a{text-decoration:none;font:800 16px/1 Nunito,sans-serif;min-height:44px;padding:0 14px;border-radius:var(--r2);border:2px solid transparent;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.tabs a svg{width:20px;height:20px}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.tabs .n,.bnav .dot{font:900 11px/16px Nunito,sans-serif;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--pw);color:var(--dk);border:1.5px solid var(--dk);text-align:center;font-style:normal}
+.tabs .n:empty,.bnav .dot:empty{display:none}
+.right{display:flex;align-items:center;gap:8px;flex:none}
+.pill{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:2px solid var(--ink);border-radius:var(--r2);font:800 15px/1 Nunito,sans-serif;white-space:nowrap;text-decoration:none;background:var(--paper)}
+.pill svg{width:18px;height:18px;flex:none}
+.pill small{font-weight:700;font-size:13px}
+.lumibtn{position:relative;width:48px;height:48px;border-radius:50%;border:2.5px solid var(--ink);background:var(--yw);padding:3px;cursor:pointer;flex:none}
+.lumibtn .tag{position:absolute;top:44px;right:-6px;font:600 12px/1 var(--hf);background:var(--y);color:var(--dk);border:2px solid var(--dk);border-radius:6px;padding:2px 6px;white-space:nowrap;transform:rotate(-6deg);pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.lumibtn .tag{animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:rotate(-6deg) translateY(-3px)}}}
+.bnav{display:none}
+/* toast (Nimbus speaking) */
+.toast{position:fixed;right:16px;bottom:16px;z-index:45;max-width:320px;display:grid;grid-template-columns:44px minmax(0,1fr) 30px;gap:10px;align-items:center;background:var(--card);border:2.5px solid var(--ink);border-radius:10px;padding:8px 6px 8px 8px;box-shadow:4px 5px 0 var(--yw);font-size:14px;font-weight:700}
+.toast.hide{display:none}
+.toast .mas{width:44px}
+.toast button{width:30px;height:30px;border:0;background:none;font-size:18px;color:var(--mut);cursor:pointer}
+@media(prefers-reduced-motion:no-preference){.toast:not(.hide){animation:tin .25s ease-out}@keyframes tin{from{transform:translateY(12px);opacity:0}}}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border:2.5px solid var(--ink);border-radius:var(--r2);background:var(--card);color:var(--ink);font-weight:800;cursor:pointer;box-shadow:3px 4px 0 var(--ink);text-decoration:none;transition:transform .12s;text-align:center}
+.btn.y{background:var(--y);color:var(--dk);border-color:var(--dk);box-shadow:3px 4px 0 var(--dk)}
+.btn.s{min-height:44px;padding:6px 16px;font-size:15px}
+.btn:active{transform:translate(2px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn:disabled{opacity:.45;cursor:default;box-shadow:none}
+@media(hover:hover){.btn:not(:disabled):hover{transform:translateY(-2px)}}
+input,select{min-height:48px;padding:8px 12px;border:2px solid var(--ink);border-radius:var(--r2);background:var(--card);width:100%}
+details>summary{cursor:pointer;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+/* layout */
+.view{display:none}.view.on{display:block}
+.band{padding-block:clamp(26px,4vw,52px);position:relative;overflow-x:clip}
+.band.alt{background:var(--paper)}
+.card{background:var(--card);border:2.5px solid var(--ink);border-radius:var(--r1);padding:22px;box-shadow:6px 7px 0 var(--sh,var(--line))}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.mas svg{display:block;width:100%;height:auto}
+.mas img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;-webkit-user-drag:none;user-select:none}
+.lumibtn img{border-radius:50%}
+.mas svg :is(path,ellipse,circle,polygon,rect):not([fill="#fff"]):not([fill="#000"]):not([fill="none"]):not([fill="#1c1530"]):not([fill="#2a1f45"]):not([opacity]):not([stroke]){stroke:#24201d;stroke-width:2.2px;paint-order:stroke;stroke-linejoin:round}
+.wash{position:absolute;border-radius:50%;filter:blur(30px);opacity:.7;pointer-events:none;z-index:0}
+:root[data-theme=dark] .wash{opacity:.28}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wash{opacity:.28}}
+.bar{height:14px;border:2px solid var(--ink);border-radius:var(--r2);background:var(--card);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--y);border-right:2px solid var(--ink);transition:width .4s}
+.bar.g i{background:#8fdcb4}
+/* page heads with a mascot */
+.phead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;margin-bottom:22px}
+.phead .pm{display:flex;align-items:flex-end;gap:8px}
+.phead .pm .mas{width:96px;flex:none}
+.say{position:relative;max-width:220px;background:var(--card);border:2.5px solid var(--ink);border-radius:14px;padding:8px 12px;font-size:14px;font-weight:800;line-height:1.3;margin-bottom:40px}
+.say::after{content:"";position:absolute;right:-10px;bottom:12px;border:9px solid transparent;border-left-color:var(--ink);border-right:0}
+/* home dashboard */
+.welcome{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:center;margin-bottom:26px}
+.welcome h1 mark{background:linear-gradient(transparent 55%,var(--lw) 55% 92%,transparent 92%);color:inherit;padding:0 4px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.crewrow{display:flex;justify-content:center;align-items:flex-end;gap:2px}
+.crewrow .mas{width:min(16%,120px);transition:transform .2s}
+.crewrow .mas img{aspect-ratio:auto;max-height:150px}
+.crewrow .mas:nth-child(2){transform:translateY(-12px)}.crewrow .mas:nth-child(5){transform:translateY(-8px)}
+.dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.mission{--sh:var(--lw)}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.mh .hand{font-size:24px}
+.mprog{font:600 18px/1 var(--hf);white-space:nowrap}
+.steps{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.steps a{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:60px;padding:8px 12px;border:2px solid var(--ink);border-radius:var(--r2);text-decoration:none;background:var(--card)}
+.steps .num{width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:600 18px/1 var(--hf);background:var(--paper)}
+.steps .done .num{background:#8fdcb4}
+.steps .done{background:color-mix(in srgb,var(--gw) 40%,var(--card))}
+.steps .next{background:var(--y);color:var(--dk);border-color:var(--dk);box-shadow:3px 4px 0 var(--dk)}
+.steps .next .t{color:var(--dk)}
+.steps b{display:block;font-weight:800;line-height:1.25}
+.steps .t{font-size:14px;color:var(--mut)}
+.steps .go{font:800 14px/1 Nunito,sans-serif;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tile{border:2.5px solid var(--ink);border-radius:var(--r2);padding:12px 14px;background:var(--card);text-decoration:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;min-height:92px}
+.tile .lab{font-size:13px;font-weight:800;color:var(--mut);display:block}
+.tile b{display:block;font:600 25px/1.05 var(--hf)}
+.tile .mas{width:50px}
+.tile .bar{grid-column:1/-1;height:10px}
+.tile.per b{font-size:22px;line-height:1.1}
+.today{margin-top:22px;--sh:var(--gw)}
+.today .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.today ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.today li a,.today li .dqi{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:48px;padding:6px 10px;border:2px solid var(--ink);border-radius:var(--r2);text-decoration:none;font-weight:700;font-size:15px}
+.today li i{width:24px;height:24px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:900}
+.today li.d a{background:color-mix(in srgb,var(--gw) 50%,var(--card))}.today li.d i{background:#8fdcb4}
+.today li span.x{font-size:13px;font-weight:900;white-space:nowrap}
+.factc{position:relative;display:grid;grid-template-columns:62px minmax(0,1fr);gap:14px;align-items:center;width:100%;text-align:left;cursor:pointer;background:var(--lw);border:2.5px solid var(--ink);border-radius:var(--r1);padding:18px 18px 18px 14px;box-shadow:6px 7px 0 var(--yw);margin-top:22px;color:var(--ink)}
+.factc .mas{width:62px}
+.factc .k{font-size:13px;font-weight:900;display:block;margin-bottom:2px}
+.factc p{margin:0;font-weight:800;font-size:17px;line-height:1.35}
+.clickme{position:absolute;top:-16px;right:14px;font:600 16px/1 var(--hf);background:var(--y);color:var(--dk);border:2.5px solid var(--dk);border-radius:8px;padding:4px 10px;transform:rotate(4deg)}
+@media(prefers-reduced-motion:no-preference){.clickme{animation:wig2 1.8s ease-in-out infinite}@keyframes wig2{50%{transform:rotate(-3deg) scale(1.06)}}.factc.flip p{animation:fl .35s ease-out}@keyframes fl{from{transform:rotateX(80deg);opacity:0}}}
+@media(hover:hover){.factc:hover{transform:translateY(-2px)}}
+.play{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.play a{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;text-decoration:none}
+.play .mas{width:76px}
+.play h3{margin-bottom:2px}
+.play p{margin:0;font-size:14px;color:var(--mut)}
+.stat b{display:block;font:600 clamp(41px,4.4vw,52px)/1 var(--hf)}
+.stat h3{margin:4px 0 6px}
+.stat p{font-size:15px;color:var(--mut)}
+.src{font-size:13px;color:var(--mut)}
+/* quiz */
+.qwrap{max-width:760px;margin:0 auto}
+.qhead{display:flex;justify-content:space-between;gap:12px;font:800 14px/1.2 Nunito,sans-serif;color:var(--stamp);margin-bottom:8px}
+.qt{font:800 clamp(21px,2.6vw,26px)/1.3 Nunito,sans-serif;margin:18px 0 16px}
+.opts{display:grid;gap:12px}
+.opt{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-items:center;text-align:left;min-height:60px;padding:10px 14px;border:2.5px solid var(--ink);border-radius:var(--r2);background:var(--card);cursor:pointer;font-weight:700;font-size:17px}
+@media(hover:hover){.opt:hover{background:var(--yw)}}
+.opt .n{width:34px;height:34px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:600 16px/1 var(--hf);background:var(--paper)}
+.qfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.linkb{background:none;border:0;font-weight:800;cursor:pointer;padding:8px 4px;text-decoration:underline;min-height:44px}
+.rtop{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:18px;align-items:center;padding-bottom:18px;border-bottom:2px dashed var(--ink);margin-bottom:18px}
+.rtop .av{width:110px;height:110px;border-radius:50%;border:3px solid var(--ink);background:var(--yw);padding:10px}
+.rtop h2{margin:6px 0 4px -8px}
+.score{text-align:center;border:2.5px solid var(--ink);border-radius:var(--r2);padding:10px 16px;background:var(--gw)}
+.score b{display:block;font:600 36px/1 var(--hf)}
+.score span{font-size:13px;font-weight:800}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.sw>div{border:2px solid var(--ink);border-radius:var(--r2);padding:14px 16px}
+.sw .gd{background:color-mix(in srgb,var(--gw) 60%,var(--card))}.sw .wk{background:color-mix(in srgb,var(--pw) 60%,var(--card))}
+.sw h3{margin-bottom:8px}
+.sw ul{margin:0;padding-left:20px;font-size:16px}
+.plan{list-style:none;padding:0;margin:10px 0 18px;display:grid;gap:10px}
+.plan li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:start;border:2px solid var(--ink);border-radius:var(--r2);padding:10px 14px;background:var(--paper)}
+.plan li i{width:28px;height:28px;border:2px solid var(--ink);border-radius:50%;background:var(--y);display:grid;place-items:center;font:600 15px/1 var(--hf);font-style:normal;color:var(--dk)}
+/* learn switcher */
+.seg{display:flex;gap:8px;margin:0 0 22px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 8px}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;display:flex;align-items:center;gap:8px;min-height:52px;padding:4px 16px 4px 6px;border:2.5px solid var(--ink);border-radius:var(--r2);background:var(--card);font:800 15px/1.1 Nunito,sans-serif;cursor:pointer}
+.seg button .mas{width:40px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button small{display:block;font-weight:700;font-size:12px;opacity:.75}
+.sub{display:none}.sub.on{display:block}
+.subh{text-align:center;margin-bottom:16px}
+.subh h2{margin:0 auto 6px}
+.subh .lede{margin:0 auto}
+/* facts */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.fb{flex:none;min-height:44px;padding:6px 14px;border:2px solid var(--ink);border-radius:var(--r2);background:var(--card);font:800 15px/1 Nunito,sans-serif;cursor:pointer;white-space:nowrap}
+.fb[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.card.mod{padding:0;overflow:hidden}
+.mod summary{display:grid;grid-template-columns:52px minmax(0,1fr) 32px;gap:14px;align-items:center;padding:18px;min-height:64px}
+.mod .ic{width:52px;height:52px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center;background:var(--sw,var(--yw))}
+.mod .ic svg{width:26px;height:26px}
+.mod .tg{font:600 14px/1 var(--hf);color:var(--stamp)}
+.mod h3{margin:3px 0 4px}
+.mod .key{font-size:15px;font-weight:700;color:var(--mut)}
+.mod .chev{width:32px;height:32px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-weight:900;transition:transform .2s}
+.mod[open] .chev{transform:rotate(180deg)}
+.mod .body{border-top:2px dashed var(--ink);margin:0 18px;padding:14px 0 18px}
+.mod .body p{font-size:16px}
+.try{border:2px solid var(--ink);border-radius:var(--r2);padding:10px 12px;background:var(--yw);font-size:15px}
+.try b{font:600 16px/1 var(--hf);display:block;margin-bottom:2px}
+/* myth game */
+.mg{max-width:760px;margin:0 auto;--sh:var(--pw)}
+.mgs,.mgend{display:grid;grid-template-columns:140px minmax(0,1fr);gap:22px;align-items:center}
+.mgm{width:100%;max-width:140px}
+.mgt{font:600 clamp(26px,3.3vw,34px)/1 var(--hf);margin:10px 0}
+.rules{margin:0 0 14px;padding-left:20px;display:grid;gap:4px}
+.seg2{display:inline-flex;border:2.5px solid var(--ink);border-radius:var(--r2);overflow:hidden;margin:0 0 14px}
+.seg2 button{min-height:44px;padding:4px 14px;border:0;background:var(--card);font-weight:800;font-size:14px;cursor:pointer}
+.seg2 button+button{border-left:2px solid var(--ink)}
+.seg2 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn.big{min-height:56px;font-size:18px;padding:12px 26px}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font:800 16px/1 Nunito,sans-serif}
+.hearts{display:flex;gap:2px}
+.combo{border:2px solid var(--ink);border-radius:var(--r2);padding:4px 10px;background:var(--paper);font-size:14px}
+.combo.on{background:var(--y);color:var(--dk)}
+.pts{font:600 21px/1 var(--hf)}
+.tbar{height:14px;border:2px solid var(--ink);border-radius:var(--r2);overflow:hidden;margin-top:12px;background:var(--card)}
+.tbar i{display:block;height:100%;background:#8fdcb4;border-right:2px solid var(--ink)}
+.tbar i.low{background:#ff8fa3}
+.stage{position:relative;min-height:240px;margin:16px 0;display:grid;place-items:center;overflow:hidden;padding:8px}
+.scard{position:relative;width:min(560px,100%);min-height:220px;border:3px solid var(--ink);border-radius:var(--r1);background:var(--card);padding:30px 24px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center;box-shadow:6px 7px 0 var(--lw);touch-action:pan-y;cursor:grab;user-select:none}
+.scard q{font:800 clamp(20px,2.6vw,25px)/1.3 Nunito,sans-serif;quotes:"“" "”"}
+.stm{position:absolute;top:12px;font:600 26px/1 var(--hf);border:4px solid currentColor;padding:2px 12px;border-radius:8px;opacity:0;pointer-events:none}
+.stm.l{left:14px;color:#c23a52;transform:rotate(-12deg)}.stm.r{right:14px;color:#177a4a;transform:rotate(12deg)}
+.scard.ok{background:var(--gw);cursor:default}.scard.no{background:var(--pw);cursor:default}
+.scard .vd{font:600 33px/1 var(--hf)}
+.scard .is{font:800 18px/1.2 Nunito,sans-serif}
+.scard p{margin:0;font-size:16px;max-width:46ch}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{from{transform:scale(.85) rotate(-3deg);opacity:0}}}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ans.one{grid-template-columns:minmax(0,1fr);max-width:340px;margin:0 auto}
+.ans .btn{min-height:62px;font-size:20px}
+.ans .btn.m{background:var(--pw)}.ans .btn.f{background:var(--gw)}
+.estat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 16px}
+.estat div{border:2px solid var(--ink);border-radius:var(--r2);padding:10px;background:var(--paper);text-align:center}
+.estat b{display:block;font:600 30px/1 var(--hf)}
+.estat span{font-size:13px;font-weight:800;color:var(--mut)}
+.mgend .ctas{justify-content:center}
+ol.rev{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+ol.rev li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;border:2px solid var(--ink);border-radius:var(--r2);padding:10px 12px;font-size:15px;background:var(--card)}
+ol.rev .mk{width:30px;height:30px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-weight:900}
+ol.rev li.ok .mk{background:var(--gw)}ol.rev li.no .mk{background:var(--pw)}
+/* body explorer */
+.bodyc{max-width:900px;margin:0 auto;--sh:var(--gw)}
+.bmodes{display:flex;justify-content:center;gap:0;border:2.5px solid var(--ink);border-radius:var(--r2);overflow:hidden;width:max-content;max-width:100%;margin:0 auto}
+.bmodes button{min-height:46px;padding:4px 18px;border:0;background:var(--card);font-weight:800;cursor:pointer}
+.bmodes button+button{border-left:2px solid var(--ink)}
+.bmodes button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:center;margin-top:14px}
+.bodyfig{position:relative;width:min(300px,100%);margin:0 auto;aspect-ratio:300/560}
+.bodyfig.sx-m .fonly{display:none}
+.bsex{display:flex;align-items:center;justify-content:center;gap:6px;margin:12px auto 0;font-weight:800;font-size:14px}
+.bsex button{min-height:44px;padding:4px 16px;border:2px solid var(--ink);border-radius:var(--r2);background:var(--card);font-weight:800;cursor:pointer}
+.bsex button[aria-pressed=true]{background:var(--lw);box-shadow:2px 2px 0 var(--ink)}
+.bodyfig svg{position:absolute;inset:0;width:100%;height:100%}
+.hs{position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;border:2.5px solid var(--ink);background:var(--y);color:var(--dk);font-weight:900;font-size:18px;cursor:pointer;padding:0;display:grid;place-items:center}
+.hs em{position:absolute;left:44px;top:50%;transform:translateY(-50%);white-space:nowrap;font:600 12px/1 var(--hf);background:var(--card);color:var(--ink);border:1.5px solid var(--ink);border-radius:6px;padding:2px 6px;pointer-events:none;opacity:0;transition:opacity .15s}
+.hs.on em,.hs:focus-visible em{opacity:1}
+@media(hover:hover){.hs:hover em{opacity:1}}
+.hs.l em{left:auto;right:44px}
+.bodyfig .hs::before{content:"";position:absolute;inset:-6px;border-radius:50%}
+.oclose{display:none}
+button,a,.hs{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.bodyfig .hs{width:34px;height:34px;font-size:16px}
+.hs.seen{background:#8fdcb4}.hs.on{background:var(--lavd);color:#fff;transform:translate(-50%,-50%) scale(1.15)}
+.hs.right{background:#8fdcb4;transform:translate(-50%,-50%) scale(1.2)}.hs.wrong{background:#ff8fa3}
+@media(prefers-reduced-motion:no-preference){.hs:not(.seen):not(.on):not(.right):not(.wrong)::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2.5px solid var(--y);animation:ring 1.8s ease-out infinite}@keyframes ring{from{transform:scale(.8);opacity:1}to{transform:scale(1.35);opacity:0}}}
+.oinfo{border:2.5px solid var(--ink);border-radius:var(--r2);padding:16px 18px;background:var(--card)}
+.oinfo.empty{display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px;align-items:center;background:var(--paper)}
+.oinfo.empty p{margin:0}
+.tg2{display:inline-block;font:600 18px/1 var(--hf);background:var(--lw);border:2px solid var(--ink);border-radius:8px;padding:4px 10px;margin-bottom:8px}
+.ofact{font-weight:800;font-size:18px;line-height:1.35}
+.oinfo dl{margin:0;display:grid;gap:8px}
+.oinfo dt{font:600 15px/1 var(--hf);color:var(--stamp)}
+.oinfo dd{margin:0;font-size:15px}
+.fbk{font-weight:900;padding:8px 12px;border:2px solid var(--ink);border-radius:var(--r2)}
+.fbk.ok{background:var(--gw)}.fbk.no{background:var(--pw)}
+.ochips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.ochips button{min-height:44px;padding:4px 12px;border:2px solid var(--ink);border-radius:var(--r2);background:var(--card);font-weight:800;font-size:14px;cursor:pointer}
+.ochips button.seen{background:color-mix(in srgb,var(--gw) 60%,var(--card))}.ochips button.on{background:var(--ink);color:var(--bg)}
+/* comic */
+.comic{max-width:860px;margin:0 auto;--sh:var(--lw);outline:none}
+.ctop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.ctop .hand{font-size:20px;white-space:nowrap}
+.tnav{display:flex;align-items:center;gap:10px}
+.ar{width:44px;height:44px;border:2.5px solid var(--ink);border-radius:50%;background:var(--y);color:var(--dk);font-weight:900;font-size:18px;cursor:pointer;flex:none}
+.ar:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:6px}
+.dots button{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);background:var(--card);padding:0;cursor:pointer}
+.dots button.seen{background:var(--lw)}.dots button.on{background:var(--y);transform:scale(1.25)}
+.pframe{border:3.5px solid var(--ink);border-radius:6px;background:var(--card);background-image:radial-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1.2px,transparent 1.4px);background-size:14px 14px;padding:16px;position:relative;touch-action:pan-y;min-height:420px;display:flex;flex-direction:column;gap:12px}
+@media(prefers-reduced-motion:no-preference){.slider{animation:sr .3s ease-out}.slidel{animation:sl .3s ease-out}@keyframes sr{from{transform:translateX(30px);opacity:0}}@keyframes sl{from{transform:translateX(-30px);opacity:0}}}
+.ptitle{align-self:flex-start;font:600 clamp(21px,2.6vw,28px)/1 var(--hf);background:var(--ink);color:var(--bg);padding:6px 14px;border-radius:4px;transform:rotate(-1.5deg)}
+.cap{background:var(--yw);border:2.5px solid var(--ink);border-radius:4px;padding:10px 14px;font-weight:700;font-size:16px;line-height:1.45;max-width:640px;box-shadow:3px 3px 0 var(--ink)}
+.pbody{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px}
+.pbody svg{max-width:100%;height:auto}
+.zv,.hx{width:100%;max-width:620px}
+.pui{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.cnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;text-align:center}
+.crew{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;width:100%;align-items:end}
+.cm{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;padding:0;cursor:pointer;color:inherit}
+.cm .mas{width:min(110px,100%)}
+.bub{position:relative;min-height:74px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;line-height:1.3;text-align:center;background:var(--card);border:2.5px solid var(--ink);border-radius:16px;padding:8px 10px;visibility:hidden;width:100%}
+.bub>span{display:block}
+.bub::after{content:"";position:absolute;bottom:-10px;left:50%;margin-left:-8px;border:8px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.bub.on{visibility:visible}
+.cm:not(.lumi) .bub:not(.on){visibility:visible;color:transparent;border-style:dashed;background:transparent}
+.cm:not(.lumi) .bub:not(.on)::before{content:"Tap me!";color:var(--ink);font:600 18px/1 var(--hf);position:absolute}
+.lb{background:var(--y);color:var(--dk)}
+.lumi.end{flex-direction:row;max-width:520px}.lumi.end .mas{width:90px;flex:none}.lumi.end .bub::after{display:none}
+.zl{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;align-items:center;font:600 15px/1 var(--hf);color:var(--mut)}
+.zl span{padding:3px 8px;border:2px dashed var(--line);border-radius:8px}
+.zl span.on{border:2px solid var(--ink);background:var(--gw);color:var(--ink)}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:620px}
+.roles div{border:2.5px solid var(--ink);border-radius:var(--r2);padding:10px 12px;background:var(--card);font-weight:700;font-size:15px;display:flex;gap:10px;align-items:center}
+.roles b{flex:none;width:30px;height:30px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;background:var(--lw);font:600 16px/1 var(--hf)}
+.cells{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;min-height:120px}
+.cl{display:inline-block;width:76px}
+.cells .cl{width:90px}
+.stop{font:600 28px/1 var(--hf);background:#ff8fa3;color:var(--dk);border:3px solid var(--ink);border-radius:12px;padding:10px 16px;text-align:center;transform:rotate(-4deg)}
+.stop small{display:block;font:800 13px/1.3 Nunito,sans-serif}
+.hits{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.hit{display:flex;align-items:center;gap:6px;min-height:44px;padding:6px 12px;border:2.5px solid var(--ink);border-radius:var(--r2);background:var(--card);font-weight:800;font-size:14px;cursor:pointer;box-shadow:2px 3px 0 var(--ink)}
+.hit svg{width:20px;height:20px}
+.hfact{margin:0;font-size:15px;text-align:center;max-width:560px}
+.grow{display:grid;grid-template-columns:1fr 1.6fr;gap:14px;width:100%}
+.grow>div{border:2.5px dashed var(--ink);border-radius:var(--r2);padding:10px;display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start;justify-content:center;position:relative;padding-bottom:34px;min-height:180px}
+.grow .cl{width:44px}.grow .bad .cl{width:38px}
+.grow.lump .bad{border:3.5px solid #d6455d;border-radius:46% 54% 48% 52%/52% 44% 56% 48%;background:color-mix(in srgb,var(--pw) 50%,transparent)}
+.grow .lab{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-weight:800;font-size:13px}
+.shield{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;width:100%}
+.shield li{display:flex;align-items:center;gap:8px;border:2.5px solid var(--ink);border-radius:var(--r2);padding:8px 10px;background:var(--c);font-weight:800;font-size:14px;color:var(--dk)}
+.shield i{width:24px;height:24px;border:2px solid var(--dk);border-radius:50%;display:grid;place-items:center;background:#fff;font-style:normal;font-size:13px;flex:none}
+/* quests */
+.qline{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;border:2.5px solid var(--ink);border-radius:var(--r2);padding:12px 16px;background:var(--card);margin-bottom:20px}
+.qline .top{display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:15px;margin-bottom:6px}
+.qline .meta{display:flex;gap:8px;flex-wrap:wrap}
+.qline .meta span{font-weight:800;font-size:14px;border:2px solid var(--ink);border-radius:var(--r2);padding:4px 10px;background:var(--paper);white-space:nowrap}
+.ql{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.q{background:var(--card);border:2.5px solid var(--ink);border-radius:var(--r1);padding:16px 18px;box-shadow:5px 6px 0 var(--qc,var(--yw));display:flex;flex-direction:column;gap:8px}
+.q .r{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.q .t{font-weight:800;font-size:17px;line-height:1.35}
+.q .xp{flex:none;font-weight:900;font-size:13px;border:2px solid var(--ink);border-radius:9px;padding:2px 8px;background:var(--paper)}
+.q .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.q .cat{font-size:13px;font-weight:800;border:1.5px solid var(--ink);border-radius:8px;padding:1px 8px;background:var(--qc,var(--yw));color:var(--ink)}
+.dlg{margin-top:auto;border-top:2px dashed var(--ink);padding-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:800;font-size:15px}
+.dlg .k{min-height:44px;padding:4px 14px;border:2.5px solid var(--ink);border-radius:8px;background:var(--card);font:800 15px/1 Nunito,sans-serif;cursor:pointer;box-shadow:2px 3px 0 var(--ink)}
+.dlg .k.y{background:var(--y);color:var(--dk)}
+.dlg .lbl{margin-right:auto}
+.dlg .lnk{border:0;background:none;font-weight:800;font-size:14px;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px;color:var(--ink)}
+.q.acc{background:color-mix(in srgb,var(--yw) 45%,var(--card))}
+.q.done{background:color-mix(in srgb,var(--gw) 70%,var(--card))}
+.q.skip{opacity:.6}
+.q .del{border:0;background:none;color:var(--mut);cursor:pointer;font-size:13px;font-weight:800;text-decoration:underline;min-height:44px}
+.extra{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.extra details{border:2.5px dashed var(--ink);border-radius:var(--r2);padding:4px 16px;background:var(--card)}
+.extra summary{font-weight:800;min-height:48px;display:flex;align-items:center}
+.addq{display:grid;gap:10px;margin:6px 0 14px}
+/* achievements */
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.lvl{background:var(--yw);display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:12px;align-items:center;--sh:var(--lw)}
+.lvl b{font:600 clamp(31px,3.8vw,43px)/1 var(--hf)}
+.ranks{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.ranks span{font-size:12px;font-weight:800;border:1.5px solid var(--ink);border-radius:8px;padding:2px 7px;background:var(--card);opacity:.55}
+.ranks span.on{opacity:1;background:var(--ink);color:var(--bg)}
+.earn{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.earn li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px;border:2px solid var(--ink);border-radius:var(--r2);padding:8px 12px;background:var(--card);min-height:48px}
+.earn li i{width:26px;height:26px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:13px}
+.earn li.ok i{background:#8fdcb4}
+.earn li b{white-space:nowrap;font-size:14px}
+.badges{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:12px}
+.bdg{text-align:center;font-size:12px;line-height:1.3;color:var(--mut);padding:10px 6px;border:2px solid var(--ink);border-radius:var(--r2);background:var(--card)}
+.bdg .bm{width:64px;height:64px;margin:0 auto 6px;border-radius:50%;border:2.5px dashed var(--mut);padding:5px;background:var(--paper)}
+.bdg b{display:block;color:var(--ink);font-weight:800;font-size:13px;margin-bottom:2px}
+.bdg:not(.on) .bm .mas{filter:grayscale(1);opacity:.45}
+.bdg.on{background:color-mix(in srgb,var(--yw) 45%,var(--card))}
+.bdg.on .bm{border:2.5px solid var(--ink);background:var(--y)}
+.msg{border:2px solid var(--ink);border-left-width:6px;border-radius:var(--r2);padding:12px 14px;background:var(--yw);margin:10px 0 6px;font-size:16px}
+.ring{display:flex;gap:8px;align-items:center;margin:12px 0 4px}
+.ring i{width:44px;height:44px;border-radius:50%;border:2.5px dashed var(--ink);display:grid;place-items:center;font-style:normal;font:600 16px/1 var(--hf)}
+.ring i.y{border-style:solid;background:#8fdcb4;color:var(--dk)}
+form.add{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;margin-top:10px}
+ul.log{list-style:none;padding:0;margin:10px 0 0}
+ul.log li{padding:4px 0;border-top:2px dashed var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px}
+ul.log button{border:0;background:none;color:var(--mut);cursor:pointer;text-decoration:underline;min-height:44px}
+.teach{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;--sh:var(--gw)}
+/* footer */
+footer{background:var(--ink);color:var(--bg);padding-block:36px;font-size:14px}
+footer .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px}
+footer .hand{color:var(--y);font-size:23px;margin-bottom:8px}
+footer a{color:var(--bg);display:inline-block;padding:6px 0}
+footer ol{margin:0;padding-left:18px}
+.disc{border:2px dashed var(--bg);border-radius:var(--r2);padding:12px 14px;margin-top:20px}
+/* motion bits */
+@media(prefers-reduced-motion:no-preference){.hop{animation:hop .6s cubic-bezier(.3,1.8,.5,1)}@keyframes hop{40%{transform:translateY(-10px) rotate(-6deg)}}
+.wob{animation:wob .5s}@keyframes wob{25%{transform:rotate(-10deg)}50%{transform:rotate(8deg)}75%{transform:rotate(-4deg)}}
+.m-lumi .arm-r{transform-origin:96px 70px;animation:wave 2.4s ease-in-out infinite}@keyframes wave{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-22deg)}80%{transform:rotate(8deg)}90%{transform:rotate(-16deg)}}
+.wing-l,.wing-r{transform-origin:60px 60px;animation:flap 1.2s ease-in-out infinite}@keyframes flap{50%{transform:scaleX(.84)}}}
+.cf{position:fixed;width:10px;height:14px;z-index:60;pointer-events:none;border:1.5px solid #24201d;border-radius:3px}
+@media(prefers-reduced-motion:no-preference){.cf{animation:cf 1.1s cubic-bezier(.2,.7,.4,1) forwards}@keyframes cf{to{transform:translate(var(--dx),var(--dy)) rotate(var(--rt));opacity:0}}}
+@media(prefers-reduced-motion:reduce){.cf{display:none}}
+/* responsive */
+@media(max-width:1100px){.tabs a{padding:0 10px}.tabs a svg{display:none}.pill small{display:none}.badges{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:980px){.welcome,.dash,.rgrid,.teach{grid-template-columns:minmax(0,1fr)}.play{grid-template-columns:minmax(0,1fr)}.crewrow{max-width:460px;margin:0 auto}.bgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.tabs a{font-size:15px;padding:0 8px}.pill.st{display:none}}
+@media(max-width:720px){
+.tabs{display:none}
+.right{margin-left:auto}
+.brand b{font-size:27px}.brand svg{width:32px;height:32px}
+.bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--bg);border-top:2.5px solid var(--ink);padding:6px max(4px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-right,0px))}
+.bnav a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;text-decoration:none;border-radius:var(--r2);border:2px solid transparent;font:800 11px/1 Nunito,sans-serif;letter-spacing:-.01em;-webkit-tap-highlight-color:transparent}
+.bnav a svg{width:24px;height:24px}
+.bnav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.bnav .dot{position:absolute;top:3px;right:calc(50% - 22px)}
+body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+.toast{left:10px;right:10px;max-width:none;bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.g2,.g3,.mods,.ql,.sw,.extra{grid-template-columns:minmax(0,1fr)}
+.band{padding-block:24px}
+.card{padding:18px}
+h1{font-size:clamp(29px,8.4vw,36px)}
+h2{font-size:clamp(25px,7vw,31px)}
+.lede{font-size:16px}
+.welcome{gap:14px;margin-bottom:18px}
+.welcome .lede{display:none}
+.crewrow{order:-1;max-width:300px}
+.ctas .btn{flex:1}
+.tiles{gap:10px}.tile{min-height:84px;padding:10px 12px}.tile b{font-size:26px}.tile .mas{width:40px}
+.phead{grid-template-columns:minmax(0,1fr) 72px;gap:10px;margin-bottom:16px}
+.phead .pm .say{display:none}.phead .pm .mas{width:72px}
+.rtop{grid-template-columns:76px minmax(0,1fr)}.rtop .av{width:76px;height:76px}.score{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:12px}
+.qline{grid-template-columns:minmax(0,1fr)}
+.seg{margin-inline:calc(-1 * max(4vw,16px));padding-inline:max(4vw,16px)}
+.filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * max(4vw,16px));padding-inline:max(4vw,16px)}
+.filters::-webkit-scrollbar{display:none}
+.mod summary{grid-template-columns:40px minmax(0,1fr) 30px;gap:12px;padding:16px}.mod .ic{width:40px;height:40px}.mod .ic svg{width:20px;height:20px}.mod h3{font-size:17px}.mod .body{margin:0 16px}
+.mgs,.mgend{grid-template-columns:minmax(0,1fr);text-align:center}.mgm{max-width:100px;margin:0 auto}.rules{text-align:left}
+.ochips{display:flex}.hs em{display:none}.hs.on em{display:block;opacity:1}
+.bgrid.play .bside{order:-1}
+#bsheet .oinfo{position:fixed;left:0;right:0;bottom:0;z-index:61;max-height:58vh;overflow:auto;overscroll-behavior:contain;border-radius:22px 22px 0 0;border-bottom:0;padding:22px 18px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 0 var(--lw);animation:sheetup .22s ease-out}
+#bsheet .oinfo::before{content:"";position:absolute;top:8px;left:50%;width:44px;height:5px;border-radius:3px;background:var(--line);transform:translateX(-50%)}
+@keyframes sheetup{from{transform:translateY(40%);opacity:.4}}
+.sheetbg{position:fixed;inset:0;z-index:60;background:rgba(36,32,29,.28)}
+#bsheet .oclose{display:grid;place-items:center;position:absolute;top:10px;right:10px;width:44px;height:44px;border:2px solid var(--ink);border-radius:50%;background:var(--card);font-size:22px;line-height:1;cursor:pointer;color:var(--ink)}
+#bsheet .oinfo .tg2{margin-right:50px}
+.oinfo.empty{grid-template-columns:60px minmax(0,1fr)}.oinfo.empty .mas{width:60px!important}
+.pframe{padding:12px;min-height:0}.crew{grid-template-columns:repeat(2,minmax(0,1fr))}.crew .lumi{grid-column:1/-1;flex-direction:row}.crew .lumi .mas{width:80px;flex:none}.crew .lumi .bub::after{display:none}.bub{min-height:64px;font-size:13px}.roles{grid-template-columns:minmax(0,1fr)}.grow{grid-template-columns:minmax(0,1fr)}.grow>div{min-height:120px}.cells .cl{width:70px}.cnav .small{display:none}.ctop .dots{display:none}.cap{font-size:15px}
+form.add{grid-template-columns:minmax(0,1fr)}
+.badges{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lvl{grid-template-columns:minmax(0,1fr) 80px}
+footer .cols{grid-template-columns:minmax(0,1fr)}
+.wash.hs{display:none}
+.factc{grid-template-columns:48px minmax(0,1fr)}.factc .mas{width:48px}.factc p{font-size:16px}
+.play a{grid-template-columns:60px minmax(0,1fr)}.play .mas{width:60px}
+}
+@media(max-width:380px){.brand b{font-size:23px}.pill{padding:0 9px}}
+@media(max-width:720px){.seg{display:grid;grid-template-columns:1fr 1fr;overflow:visible;margin-inline:0;padding-inline:0}.seg button{padding:4px 10px 4px 4px;min-height:56px}}
+
+/* ===== v6 home: calm dashboard ===== */
+.hero2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center;margin-bottom:28px}
+.hero2 h1{font-size:clamp(32px,4vw,50px)}
+.hero2 h1 mark{background:linear-gradient(transparent 55%,var(--lw) 55% 92%,transparent 92%);color:inherit;padding:0 4px}
+.heroArt{display:flex;justify-content:center}
+.heroArt .crewrow{width:100%}
+.perhero{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;max-width:440px}
+.perhero .mas{width:150px}.perhero .mas img{aspect-ratio:auto;max-height:200px}
+.bub2{position:relative;display:grid;gap:4px;background:var(--card);border:2.5px solid var(--ink);border-radius:var(--r1);padding:14px 16px;box-shadow:3px 4px 0 var(--lw)}
+.bub2 b{font:700 22px/1.1 var(--hf)}.bub2 span:not(.small){font-size:15px}
+.lnk{font-weight:800;font-size:15px;color:var(--ink);text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+.prog{--sh:var(--lw);margin-bottom:22px}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+.ph h3{font-size:20px}
+.mprog{font:600 16px/1 var(--hf);white-space:nowrap;color:var(--mut)}
+.stepper{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stepper a{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center;height:100%;min-height:64px;padding:10px 12px;border:2px solid var(--line,#cfc6b8);border-radius:var(--r2);text-decoration:none;color:var(--ink);background:var(--card)}
+.stepper .num{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:600 17px/1 var(--hf);background:var(--paper)}
+.stepper b{display:block;font-weight:800;font-size:15px;line-height:1.25}
+.stepper .t{display:block;font-size:13px;color:var(--mut);line-height:1.3}
+.stepper .done{border-color:transparent;background:color-mix(in srgb,var(--gw) 45%,var(--card))}
+.stepper .done .num{background:#8fdcb4;border-color:#2c6b4a}
+.stepper .next{border:2.5px solid var(--dk);background:var(--y);color:var(--dk);box-shadow:3px 4px 0 var(--dk)}
+.stepper .next .t{color:var(--dk)}
+.stepper .go{position:absolute;top:-11px;right:10px;font:600 13px/1 var(--hf);background:var(--dk);color:var(--y);border-radius:6px;padding:4px 7px}
+.dash2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:start}
+.dash2 .today{margin-top:0}
+.today li .dqi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;min-height:52px;padding:6px 6px 6px 14px;border:2px solid var(--line,#cfc6b8);border-radius:var(--r2);font-weight:700;font-size:15px;background:var(--card)}
+.today li .dqi .btn{width:auto;min-height:44px;padding:4px 14px;box-shadow:2px 2px 0 var(--ink)}
+.me2{--sh:var(--yw);display:grid;gap:12px}
+.me2 h3{font-size:20px}
+.lvrow{display:grid;gap:4px;text-decoration:none;color:var(--ink)}
+.lvrow b{font:700 34px/1 var(--hf)}
+.lvrow .bar{height:12px;margin:4px 0}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini a{display:grid;gap:2px;padding:10px 12px;border:2px solid var(--line,#cfc6b8);border-radius:var(--r2);text-decoration:none;color:var(--ink);background:var(--paper)}
+.mini b{font:700 26px/1 var(--hf)}.mini span{font-size:13px;font-weight:800;color:var(--mut)}
+#bbn{display:block;font:600 14px/1.2 var(--hf);color:var(--stamp);margin-bottom:2px}
+@media(max-width:980px){.hero2{grid-template-columns:minmax(0,1fr)}.heroArt{order:-1}.heroArt .crewrow{max-width:420px}.stepper{grid-template-columns:repeat(2,minmax(0,1fr))}.dash2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.hero2{gap:12px;margin-bottom:18px}.hero2 .lede{font-size:16px}.heroArt .crewrow{max-width:320px}
+.stepper{grid-template-columns:minmax(0,1fr);gap:8px}.stepper a{min-height:58px}
+.perhero{grid-template-columns:96px minmax(0,1fr)}.perhero .mas{width:96px}.perhero .mas img{max-height:130px}.bub2 b{font-size:19px}}
+.hero2.ret h1{font-size:clamp(28px,3.2vw,40px)}
+
+/* ===== v7: NYC-inspired layout ===== */
+.band.alt{margin:0 clamp(8px,2vw,24px);border-radius:clamp(28px,4vw,48px);background:var(--yw)}
+.ticker{overflow:hidden;border-block:3px solid var(--ink);background:var(--card);margin:8px 0 36px}
+.ticker div{display:flex;gap:0;width:max-content;font:600 clamp(20px,2.6vw,30px)/1 var(--hf);padding:12px 0}
+.ticker span{padding:0 18px;white-space:nowrap}.ticker span::after{content:"•";margin-left:36px;color:var(--lavd)}
+@media(prefers-reduced-motion:no-preference){.ticker div{animation:tick 38s linear infinite}@keyframes tick{to{transform:translateX(-50%)}}}
+.play2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:64px}
+.ptile{position:relative;display:flex;flex-direction:column;gap:6px;padding:76px 20px 20px;background:var(--card);border:2.5px solid var(--ink);border-radius:var(--r1);box-shadow:5px 6px 0 var(--sh);text-decoration:none;color:var(--ink);transition:transform .15s}
+.ptile:hover{transform:translateY(-3px)}
+.ptile .mas{position:absolute;top:-56px;left:16px;width:110px}.ptile .mas img{aspect-ratio:auto;max-height:124px;object-position:left bottom}
+.ptile h3{font-size:18px}.ptile p{margin:0;font-size:15px;color:var(--mut);flex:1}
+.ptile .go{font-weight:900;font-size:15px;margin-top:6px}
+/* quests */
+.qsum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:var(--gw);border:2.5px solid var(--ink);border-radius:var(--r1);padding:16px 22px;margin-bottom:26px}
+.qbig b{display:block;font:700 34px/1 var(--hf)}.qbig span{font-weight:800;font-size:14px}
+.qbarw .bar{height:14px;background:var(--card)}
+.qmeta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.qmeta span{font-weight:800;font-size:13px;border:2px solid var(--ink);border-radius:var(--r2);padding:3px 10px;background:var(--card)}
+.qh{display:flex;align-items:center;gap:8px;font-size:18px;margin:6px 0 12px}.qh span{font-size:13px;font-weight:900;background:var(--ink);color:var(--bg);border-radius:20px;padding:2px 9px}
+.ql2{list-style:none;padding:0;margin:0 0 26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.qr{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px 10px 10px;background:var(--card);border:2px solid var(--ink);border-radius:var(--r2);box-shadow:3px 4px 0 var(--qc)}
+.qr .mas{width:48px;background:var(--qc);border-radius:50%;padding:4px;border:2px solid var(--ink)}
+.qr .tx b{display:block;font-weight:800;font-size:16px;line-height:1.3}
+.qr .qm{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px;font-weight:800;color:var(--mut);margin-top:3px}
+.qr .cat{border:1.5px solid var(--ink);border-radius:8px;padding:0 7px;background:var(--qc);color:var(--ink)}
+.qr .btn{min-height:44px;padding:4px 14px;box-shadow:2px 3px 0 var(--ink)}
+.qr.done{box-shadow:none;border-style:dashed;background:color-mix(in srgb,var(--gw) 45%,var(--card))}
+.qr.done .tx b{text-decoration:line-through;text-decoration-thickness:2px;opacity:.75}
+.qr .undo,.qr .del{border:0;background:none;font-weight:800;font-size:14px;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 6px;color:var(--ink)}
+.qr .del{font-size:13px;min-height:auto;color:var(--mut);padding:0}
+.qall{display:grid;grid-template-columns:70px minmax(0,1fr);gap:14px;align-items:center;border:2.5px dashed var(--ink);border-radius:var(--r2);padding:14px 18px;margin-bottom:26px}.qall .mas{width:70px}.qall p{margin:0}
+.qadd{border-top:2px dashed var(--line);padding-top:18px}
+.qadd label{display:block;font-weight:800;margin-bottom:8px}
+.qadd div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
+.qadd input,.qadd select{min-height:48px;border:2px solid var(--ink);border-radius:var(--r2);padding:0 12px;font:600 16px Nunito,sans-serif;background:var(--card);color:var(--ink)}
+/* surgery game */
+.surgc{padding:22px}
+.sgintro{display:grid;gap:10px;margin-bottom:18px}.sgobj{margin:0;font-size:17px}
+.sghow{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0;counter-reset:s}
+.sghow li{counter-increment:s;font-weight:800;font-size:14px;border:2px solid var(--ink);border-radius:var(--r2);padding:6px 12px;background:var(--paper)}.sghow li::before{content:counter(s)". "}
+.ptgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ptc{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:start;text-align:left;padding:14px;border:2.5px solid var(--ink);border-radius:var(--r2);background:var(--card);cursor:pointer;font:inherit;color:var(--ink);box-shadow:3px 4px 0 var(--pw)}
+.ptc:hover{transform:translateY(-2px)}
+.av{width:48px;height:48px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center;font:700 22px/1 var(--hf);color:var(--dk)}
+.ptx b{display:block;font-size:17px}.ptx span{font-size:14px;color:var(--mut)}
+.ptc .go{grid-column:2;font-weight:900;font-size:14px}
+.sgnote{margin:14px 0 0}
+.sgtop{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.sgsteps{display:flex;gap:6px;list-style:none;padding:0;margin:0;flex-wrap:wrap}
+.sgsteps li{font-weight:800;font-size:13px;padding:5px 10px;border-radius:20px;border:2px solid var(--line)}
+.sgsteps li.ok{background:#8fdcb4;border-color:#2c6b4a;color:var(--dk)}.sgsteps li.on{background:var(--y);border-color:var(--dk);color:var(--dk)}
+.meters{display:flex;gap:16px}
+.meter{width:150px}.meter span{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:4px}
+.hpb{height:12px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--card)}.hpb i{display:block;height:100%;background:#ff8f8f;transition:width .3s}
+.painb{position:relative;height:12px;border:2px solid var(--ink);border-radius:8px;background:linear-gradient(90deg,#8fdcb4,#ffe58f,#ff8f7a)}
+.painb i{position:absolute;top:-6px;width:4px;height:20px;background:var(--ink);border-radius:2px;transform:translateX(-2px);transition:left .3s}
+.sgmsg{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;margin:14px 0;padding:10px 14px;background:var(--lw);border:2px solid var(--ink);border-radius:var(--r2)}
+.sgmsg .mas{width:44px}.sgmsg p{margin:0;font-weight:800;font-size:15px}
+.sggrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr);gap:18px;align-items:start}
+.ptcard{border:2px solid var(--ink);border-radius:var(--r2);padding:14px;background:var(--paper)}
+.pth{display:flex;gap:10px;align-items:center;margin-bottom:10px}.pth b{display:block}
+.ptcard dl{margin:0;display:grid;gap:4px}.ptcard dt{font:600 14px/1.2 var(--hf);color:var(--stamp)}.ptcard dd{margin:0 0 6px;font-size:14px}
+.ptcard h4,.tools h4{margin:10px 0 8px;font:600 15px/1 var(--hf);color:var(--stamp)}
+.res{list-style:none;padding:0;margin:0;display:grid;gap:6px}.res li{font-size:13.5px;border-left:3px solid var(--lavd);padding-left:8px}
+.opfig{position:relative}.opfig .bodyfig{width:min(260px,100%)}
+.opfig .ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.zone{fill:rgba(255,212,92,.35);stroke:#c98a00;stroke-width:3;stroke-dasharray:8 6}
+.spot{fill:none;stroke:#e5484d;stroke-width:3;stroke-dasharray:5 4}
+@media(prefers-reduced-motion:no-preference){.spot{animation:pulse 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pulse{50%{transform:scale(1.18)}}}
+.tum{fill:#7a3b8f;stroke:#24201d;stroke-width:2}
+.cut{stroke:#c62828;stroke-width:4;stroke-linecap:round}.sut{stroke:#24201d;stroke-width:2.5;fill:none;stroke-linecap:round}
+.opclick{position:absolute;inset:0;width:100%;height:100%;background:none;border:0;cursor:default;padding:0}
+.opfig.aim .opclick{cursor:crosshair}
+.tools .tg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tools button{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 10px;border:2px solid var(--ink);border-radius:var(--r2);background:var(--card);font:800 14px/1.15 Nunito,sans-serif;color:var(--ink);cursor:pointer;text-align:left}
+.tools button svg{width:22px;height:22px;flex:none}
+.tools button small{display:block;font-weight:700;font-size:11.5px;color:var(--mut)}
+.tools button.used{background:color-mix(in srgb,var(--gw) 60%,var(--card))}
+.tools button[aria-pressed=true]{background:var(--y);color:var(--dk);box-shadow:2px 3px 0 var(--dk)}
+.tools button[aria-pressed=true] small{color:var(--dk)}
+.tools button:disabled{opacity:.4;cursor:not-allowed}
+.tools .lnk{margin-top:8px;border:0;background:none;padding:0;cursor:pointer}
+.lab{max-width:620px;margin:0 auto 20px;border:2.5px solid var(--ink);border-radius:8px;background:#fff;color:#24201d;padding:0 0 16px;box-shadow:5px 6px 0 var(--pw)}
+.labh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 16px;border-bottom:2.5px solid #24201d;background:repeating-linear-gradient(45deg,#fff6d6 0 10px,#fff 10px 20px);font:600 16px/1.2 var(--hf)}
+.stars{text-align:center;font-size:32px;color:#f5b400;margin-top:10px;letter-spacing:4px}.stars span{color:#ddd}
+.labd{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 14px;margin:0;padding:0 18px}
+.labd dt{font:600 14px/1.3 var(--hf);color:#6b4bd1}.labd dd{margin:0;font-size:15px}
+.lesson{display:grid;grid-template-columns:50px minmax(0,1fr);gap:10px;align-items:center;margin:14px 18px 0;padding:10px 12px;background:#fff6d6;border:2px dashed #24201d;border-radius:8px}.lesson .mas{width:50px}.lesson p{margin:0;font-size:15px}
+.sgedu{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.ladder ol,.tissue ul{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.ladder li,.tissue li{display:grid;gap:2px;padding:8px 12px;border:2px solid var(--line);border-radius:var(--r2);font-size:14px}
+.ladder li.on,.tissue li.on{border-color:var(--ink);background:var(--y);color:var(--dk);box-shadow:2px 3px 0 var(--ink)}
+.sgbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+@media(max-width:980px){.play2{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:70px}.sggrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sggrid .ptcard{grid-column:1/-1}}
+@media(max-width:720px){.band.alt{margin:0 6px}
+.ql2{grid-template-columns:minmax(0,1fr)}.qsum{grid-template-columns:minmax(0,1fr);gap:10px;padding:14px 16px}.qadd div{grid-template-columns:minmax(0,1fr) auto}.qadd input{grid-column:1/-1}
+.qr{grid-template-columns:40px minmax(0,1fr) auto;gap:10px}.qr .mas{width:40px}
+.ptgrid,.sggrid,.sgedu{grid-template-columns:minmax(0,1fr)}.surgc{padding:14px}.meters{width:100%}.meter{flex:1;width:auto}
+.opfig .bodyfig{width:min(190px,58%)}.sggrid .opfig{order:1}.sggrid .tools{order:2}.sggrid .ptcard{order:3}.sgtop{position:sticky;top:64px;z-index:5;background:var(--card);padding:6px 0}.labd{grid-template-columns:minmax(0,1fr);gap:2px}.labd dd{margin-bottom:8px}
+.play2{grid-template-columns:minmax(0,1fr);margin-top:56px;row-gap:66px}}
+
+.rstband{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:22px 0 14px;padding:14px 18px;border:2px solid var(--y);border-radius:var(--r2)}
+.rstband b{display:block;color:var(--y)}.rstband span{font-size:14px}
+.rstlnk{justify-self:start;border:0;background:none;padding:0;min-height:44px;font-weight:800;font-size:14px;color:var(--mut);text-decoration:underline;cursor:pointer}
+#rst{border:2.5px solid var(--ink);border-radius:var(--r1);padding:22px;max-width:min(420px,calc(100vw - 32px));background:var(--card);color:var(--ink);box-shadow:6px 7px 0 var(--lw)}
+#rst::backdrop{background:rgba(36,32,29,.45)}
+#rst .mas{width:64px;display:block;margin-bottom:6px}#rst h3{font-size:20px;margin-bottom:6px}#rst p{margin:0 0 16px}
+#rst .rb{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+html.sheet-open{overflow:hidden}
+
+/* v8: 4-step progress track */
+.track{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;--fill:0}
+.track::before,.track::after{content:"";position:absolute;top:22px;left:12.5%;right:12.5%;height:6px;border-radius:3px;background:var(--line)}
+.track::after{right:auto;width:calc(75% * var(--fill) / 100);background:#8fdcb4}
+.track li{position:relative;z-index:1}
+.track a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:0 6px 4px;text-decoration:none;color:var(--ink);border-radius:var(--r2)}
+.track .dot{width:50px;height:50px;border-radius:50%;border:2.5px solid var(--ink);background:var(--card);display:grid;place-items:center;font:700 20px/1 var(--hf);transition:transform .15s}
+.track a:hover .dot{transform:scale(1.06)}
+.track .tlab b{display:block;font-weight:800;font-size:15px;line-height:1.25}
+.track .tlab span{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.track .tlab em{display:inline-block;margin-top:8px;font-style:normal;font-weight:900;font-size:13px;background:var(--dk);color:var(--y);border-radius:20px;padding:4px 12px}
+.track .done .dot{background:#8fdcb4;border-color:#2c6b4a;color:var(--dk)}
+.track .done .tlab span{color:#2c6b4a;font-weight:800}
+.track .next .dot{background:var(--y);color:var(--dk);box-shadow:3px 4px 0 var(--dk);transform:scale(1.1)}
+@media(max-width:720px){
+.track{grid-template-columns:minmax(0,1fr);gap:6px;margin-top:4px}
+.track::before,.track::after{top:24px;bottom:24px;left:22px;right:auto;width:5px;height:auto}
+.track::after{bottom:auto;height:calc((100% - 48px) * var(--fill) / 100)}
+.track a{flex-direction:row;align-items:center;text-align:left;gap:14px;padding:6px 8px 6px 0;min-height:56px}
+.track .dot{width:46px;height:46px;flex:none;font-size:18px}
+.track .next a{background:color-mix(in srgb,var(--yw) 70%,var(--card));padding-right:12px}
+.track .next .dot{transform:none}
+.track .tlab{display:flex;flex-direction:column;flex:1}
+.track .tlab em{align-self:flex-start;margin-top:6px}}
+
+/* v9: Step 4 teach */
+.tch{display:grid;gap:22px}
+.tchh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.tchh .lede{margin:6px 0 0;max-width:560px}
+.tprog{display:flex;align-items:center;gap:12px;font-weight:800}
+.slots{display:flex;gap:8px}
+.slot{width:44px;height:44px;border-radius:50%;border:2.5px dashed var(--ink);display:grid;place-items:center;font:700 18px/1 var(--hf);background:var(--card);flex:none}
+.slot.on{border-style:solid;background:#8fdcb4;color:var(--dk)}
+.tsteps{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,.9fr);gap:18px;align-items:start}
+.tstep{padding:18px}
+.tstep h3{display:flex;align-items:center;gap:10px;font-size:18px;margin-bottom:12px}
+.tstep .n{width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 16px/1 var(--hf);flex:none}
+.who{display:grid;gap:8px}
+.who button{min-height:48px;padding:6px 14px;border:2px solid var(--ink);border-radius:var(--r2);background:var(--card);font-weight:800;text-align:left;cursor:pointer;color:var(--ink)}
+.who button[aria-checked=true]{background:var(--lw);box-shadow:3px 3px 0 var(--ink)}
+.tstep .small{margin:-4px 0 10px}
+.tmsg{border:2px solid var(--ink);border-radius:var(--r2);background:var(--yw);padding:12px 14px;margin-bottom:10px}
+.tmsg p{margin:0 0 10px;font-size:15.5px;line-height:1.45}
+.ta{display:flex;gap:8px}.ta .btn{min-height:40px;padding:4px 14px;font-size:14px}
+.tlog{display:grid;gap:6px}.tlog label{font-weight:800;font-size:14px}.tlog .btn{margin-top:6px;width:100%}
+.tstep ul.log{list-style:none;padding:0;margin:12px 0 0}
+.tstep ul.log li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-top:2px dashed var(--line)}
+.tstep ul.log .slot{width:34px;height:34px;font-size:15px}
+.tstep ul.log b{display:block;font-size:15px}.tstep ul.log small{color:var(--mut);font-weight:700}
+@media(max-width:980px){.tsteps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tsteps .tstep:nth-child(2){grid-row:span 2}}
+@media(max-width:720px){.tsteps{grid-template-columns:minmax(0,1fr)}.tsteps .tstep:nth-child(2){grid-row:auto}.who{grid-template-columns:1fr 1fr}.who button{font-size:14px;text-align:center}.tchh{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="#home" aria-label="Mission C home"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c6 4 12 5 18 5 0 15-5 28-18 35C11 37 6 24 6 9c6 0 12-1 18-5z" fill="#ddcdfb" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M16 24l6 6 11-12" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Mission C</b></a>
+<nav class="tabs" aria-label="Main"><a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a><a href="#quiz" data-v="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Quiz</a><a href="#learn" data-v="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/></svg>Learn</a><a href="#quests" data-v="quests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"/></svg>Quests<i class="n qcount"></i></a><a href="#achievements" data-v="achievements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4c0 3 1 5 3 5M17 6h3c0 3-1 5-3 5"/></svg>Achievements</a></nav>
+<div class="right">
+<a class="pill st" href="#quests" title="Days in a row with a quest done"><svg viewBox="0 0 24 24" fill="#ff7a59" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"/></svg><span id="pStreak">0</span><small>day streak</small></a>
+<a class="pill xp" href="#achievements" title="Your XP"><svg viewBox="0 0 24 24" fill="#ffd45c" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span id="pXP">0</span> XP</a>
+<button class="lumibtn mas" id="me" aria-label="Ask Nimbus for a fun fact"><span id="meM"><img src="m/nimbus-face.png" alt="" decoding="async"></span><span class="tag" id="meTag">click me!</span></button>
+</div>
+</div></header>
+
+<main>
+<!-- HOME / DASHBOARD -->
+<section class="view" id="v-home"><div class="band">
+<span class="wash" style="width:44vw;height:26vw;max-width:600px;max-height:340px;top:0;left:-8%;background:#ddcdfb"></span>
+<span class="wash hs" style="width:34vw;height:24vw;max-width:460px;top:4%;right:-6%;background:#ffe58f"></span>
+<div class="wrap">
+<div class="hero2">
+<div>
+<span class="chip" id="hello">For uni and poly students · 18–25</span>
+<h1 style="margin-top:14px" id="heroH">Future-proof your health <mark>between lectures.</mark></h1>
+<p class="lede" id="heroL" style="margin-top:12px">Up to half of all cancers can be prevented by everyday habits. Build yours in 4 small steps.</p>
+<div class="ctas"><a class="btn y" id="heroCta" href="#quiz">Start the 2-minute quiz</a></div>
+</div>
+<div class="heroArt" id="heroArt"><div class="crewrow"><span class="mas" title="Sunny"><img src="m/sunny.png" alt="Sunny" decoding="async"></span><span class="mas" title="Dash"><img src="m/dash.png" alt="Dash" decoding="async"></span><span class="mas" title="Daisy"><img src="m/daisy.png" alt="Daisy" decoding="async"></span><span class="mas" title="Nimbus"><img src="m/nimbus.png" alt="Nimbus" decoding="async"></span><span class="mas" title="Noah"><img src="m/noah.png" alt="Noah" decoding="async"></span><span class="mas" title="Lovely"><img src="m/lovely.png" alt="Lovely" decoding="async"></span></div></div>
+</div>
+<section class="card prog" aria-labelledby="progH">
+<div class="ph"><h3 id="progH">Your 4 steps</h3><span class="mprog" id="mProg">0 of 4 done</span></div>
+<ol class="track" id="steps"></ol>
+</section>
+<div class="dash2">
+<section class="card today" aria-labelledby="todayH"><div class="row"><h3 id="todayH">Today's quests</h3><span class="small" style="font-weight:800" id="dQn">0 of 6</span></div><ul id="dQ"></ul><a class="lnk" href="#quests">See all quests →</a></section>
+<section class="card me2" aria-labelledby="meH"><h3 id="meH">Your progress</h3>
+<a class="lvrow" href="#achievements"><span class="small" id="dRank">Level 1 · Health Rookie</span><b id="dXP">0 XP</b><span class="bar"><i id="dBar" style="width:0"></i></span><span class="small" id="dNext">100 XP to the next level</span></a>
+<div class="mini"><a href="#quests"><b id="dSt">0</b><span>day streak</span></a><a href="#achievements"><b id="dBd">0/12</b><span>badges</span></a></div>
+<button class="rstlnk" data-reset>↺ Not you? Restart from scratch</button>
+</section>
+</div>
+</div></div>
+<div class="band alt"><div class="wrap">
+<h2 style="--wash:var(--gw)">Play and learn</h2>
+<p class="lede" style="margin-bottom:16px">Four quick ways to learn how cancer works, each about 3 minutes.</p>
+<div class="play2">
+<a class="ptile" href="#comic" style="--sh:var(--lw)"><span class="mas"><img src="m/noah.png" alt="" loading="lazy" decoding="async"></span><h3>Comic: Your body &amp; you</h3><p>How does cancer start? 6 tappable panels.</p><span class="go">Read →</span></a>
+<a class="ptile" href="#myth" style="--sh:var(--pw)"><span class="mas"><img src="m/sunny.png" alt="" loading="lazy" decoding="async"></span><h3>Myth or fact?</h3><p>Swipe to spot the health rumours.</p><span class="go">Play →</span></a>
+<a class="ptile" href="#body" style="--sh:var(--gw)"><span class="mas"><img src="m/lovely.png" alt="" loading="lazy" decoding="async"></span><h3>Body explorer</h3><p>Tap the body to see where cancers start.</p><span class="go">Explore →</span></a>
+<a class="ptile" href="#surgery" style="--sh:var(--ow)"><span class="mas"><img src="m/daisy.png" alt="" loading="lazy" decoding="async"></span><h3>Surgery mini game</h3><p>Find and remove a tumour, then read the lab report.</p><span class="go">Operate →</span></a>
+</div>
+</div></div>
+<div class="band"><div class="wrap">
+<h2>Why start at 18–25?</h2>
+<p class="lede" style="margin-bottom:16px">The habits you build now stick for decades.</p>
+<div class="g3">
+<div class="card stat" style="--sh:var(--yw)"><b>30–50%</b><h3>of cancers can be prevented</h3><p>By not smoking or vaping, staying active, eating well, drinking less and getting vaccinated.</p><span class="src">Source: World Health Organization</span></div>
+<div class="card stat" style="--sh:var(--lw)"><b>90%+</b><h3>of HPV cancers can be stopped</h3><p>The HPV vaccine prevents over 90% of cancers caused by HPV, in every gender.</p><span class="src">Source: US CDC</span></div>
+<div class="card stat" style="--sh:var(--gw)"><b>+34%</b><h3>more cancer in under-40s</h3><p>Cancer in Singapore adults under 40 went up by about a third over 20 years.</p><span class="src">Source: Singapore Cancer Registry 2023</span></div>
+</div>
+</div></div>
+</section>
+
+<!-- QUIZ -->
+<section class="view" id="v-quiz"><div class="band">
+<span class="wash hs" style="width:30vw;height:22vw;top:0;right:-4%;background:#ffe58f"></span>
+<div class="wrap">
+<div class="phead"><div><span class="chip" style="background:var(--yw)">Step 1 · 2 minutes</span><h2 style="margin-top:12px">What's your health persona?</h2><p class="lede">7 everyday questions. No right or wrong, just be honest. You'll get your persona and 3 habits to try.</p></div><div class="pm"><span class="say">Yoooo, let's find out who you are!</span><span class="mas"><img src="m/sunny.png" alt="" loading="lazy" decoding="async"></span></div></div>
+<div class="qwrap card" id="qbox" aria-live="polite" style="--sh:var(--lw)"></div>
+</div></div></section>
+
+<!-- LEARN -->
+<section class="view" id="v-learn"><div class="band">
+<div class="wrap">
+<div class="phead"><div><span class="chip" style="background:var(--lw)">Step 2 · about 3 minutes each</span><h2 style="margin-top:12px;--wash:var(--lw)">Learn how cancer works</h2><p class="lede">Pick one to start. Every activity earns XP.</p></div><div class="pm"><span class="say">What are risk factors? Let's learn together!</span><span class="mas"><img src="m/nimbus.png" alt="" loading="lazy" decoding="async"></span></div></div>
+<div class="seg" role="group" aria-label="Learn activities" id="seg"><button data-sub="comic" aria-pressed="false"><span class="mas"><img src="m/noah.png" alt="" loading="lazy" decoding="async"></span><span>Comic<small>Your body & you</small></span></button><button data-sub="myth" aria-pressed="false"><span class="mas"><img src="m/sunny.png" alt="" loading="lazy" decoding="async"></span><span>Myth or fact<small>Swipe game</small></span></button><button data-sub="body" aria-pressed="false"><span class="mas"><img src="m/lovely.png" alt="" loading="lazy" decoding="async"></span><span>Body explorer<small>Tap the body</small></span></button><button data-sub="surgery" aria-pressed="false"><span class="mas"><img src="m/daisy.png" alt="" loading="lazy" decoding="async"></span><span>Surgery<small>Find the tumour</small></span></button><button data-sub="facts" aria-pressed="false"><span class="mas"><img src="m/nimbus.png" alt="" loading="lazy" decoding="async"></span><span>Facts<small>1 minute each</small></span></button></div>
+<div class="sub" id="sub-comic">
+<div class="card comic" id="comicBox" tabindex="0" aria-live="polite" aria-label="Interactive comic, episode 1"></div>
+</div>
+<div class="sub" id="sub-myth">
+<div class="subh"><h2 style="--wash:var(--pw)">Myth or fact?</h2><p class="lede">Spot the health rumours. Every answer shows you the real science.</p></div>
+<div class="card mg" id="mg" aria-live="polite"></div>
+</div>
+<div class="sub" id="sub-body">
+<div class="subh"><h2 style="--wash:var(--gw)">Body explorer</h2><p class="lede">Tap a glowing spot to learn about the cancer that can start there. Then play Find it!</p></div>
+<div class="card bodyc" id="bodyBox" aria-live="polite"></div>
+</div>
+<div class="sub" id="sub-surgery">
+<div class="subh"><h2 style="--wash:var(--pw)">Surgery mini game</h2><p class="lede">You're the surgeon. Find the tumour, remove it, then find out what kind of cancer it was.</p></div>
+<div class="card surgc" id="surgBox" aria-live="polite"></div>
+</div>
+<div class="sub" id="sub-facts">
+<div class="subh"><h2 style="--wash:var(--yw)">The facts, 1 minute each</h2><p class="lede">Tap a topic to open it. Each ends with one easy thing to try.</p></div>
+<button class="factc" id="factBtn2" aria-label="Show another fact" style="margin:6px 0 22px"><span class="clickme">click me!</span><span class="mas"><img src="m/noah-face.png" alt="" decoding="async"></span><span><span class="k">Did you know?</span><p id="factT2"></p></span></button>
+<div class="filters" id="filters" role="group" aria-label="Filter topics"></div>
+<div class="mods" id="mods"></div>
+</div>
+</div></div></section>
+
+<!-- QUESTS -->
+<section class="view" id="v-quests"><div class="band">
+<div class="wrap">
+<div class="phead"><div><span class="chip" style="background:var(--gw)">Step 3 · every day</span><h2 style="margin-top:12px;--wash:var(--gw)">Today's quests</h2><p class="lede">Small habits that fit a uni day. Done one? Tap <b>Done</b>.</p></div><div class="pm"><span class="say">Shall we go for a run? Come on, pal!</span><span class="mas"><img src="m/dash.png" alt="" loading="lazy" decoding="async"></span></div></div>
+<div class="qsum"><div class="qbig"><b id="qDoneN">0 of 6</b><span>done today</span></div><div class="qbarw"><div class="bar g"><i id="qDayBar" style="width:0"></i></div><div class="qmeta"><span id="qSt">0-day streak</span><span id="qLv">Level 1 · 0 XP</span></div></div></div>
+<div id="qList"></div>
+<form class="qadd" id="addQ"><label for="qIn">Add your own quest</label><div><input id="qIn" maxlength="70" placeholder="e.g. Pack an apple for class"><select id="qCat" aria-label="Quest type"></select><button class="btn y" type="submit">Add</button></div></form>
+</div></div></div></section>
+
+<!-- ACHIEVEMENTS -->
+<section class="view" id="v-achievements">
+<div class="band"><div class="wrap">
+<div class="phead"><div><h2>Your achievements</h2><p class="lede">Everything you do earns XP. XP raises your rank, and finishing things unlocks badges.</p></div><div class="pm"><span class="say">Look how far you've come!</span><span class="mas"><img src="m/lovely.png" alt="" loading="lazy" decoding="async"></span></div></div>
+<div class="rgrid">
+<div class="card lvl"><div><span class="small" style="font-weight:800">Your rank</span><br><b id="lvB">Health Rookie</b><div class="bar" style="margin:10px 0 6px"><i id="lvF" style="width:0"></i></div><span id="lvN" style="font-weight:800;font-size:14px">0 XP</span><div class="ranks" id="ranks"></div></div><span class="mas" id="lvM"></span></div>
+<div class="card" style="--sh:var(--gw)"><h3>Ways to earn XP</h3><ul class="earn" id="earn"></ul></div>
+</div>
+<h3 style="margin:30px 0 4px">Badges <span class="small" id="bdgC"></span></h3>
+<div class="badges" id="badges"></div>
+</div></div>
+<div class="band alt" id="teach"><div class="wrap">
+<div class="tch">
+<div class="tchh"><div><span class="chip" style="background:var(--gw)">Step 4 · Pass it on</span><h2 style="--wash:var(--gw);margin-top:12px">Teach 3 people</h2><p class="lede">Explaining what you learnt helps you remember it, and it might get someone you love screened.</p></div>
+<div class="tprog" aria-live="polite"><div class="slots" id="ring"></div><span id="ringT">0 of 3 taught</span></div></div>
+<div class="tsteps">
+<section class="card tstep" style="--sh:var(--lw)"><h3><span class="n">1</span>Pick someone</h3><div class="who" id="who" role="radiogroup" aria-label="Who are you talking to?"></div></section>
+<section class="card tstep" style="--sh:var(--yw)"><h3><span class="n">2</span>Send a message</h3><p class="small">Tap one to share it on WhatsApp or Telegram, or copy it.</p><div id="msgs"></div></section>
+<section class="card tstep" style="--sh:var(--gw)"><h3><span class="n">3</span>Log it</h3><form class="tlog" id="addP"><label for="pN">Who did you tell?</label><input id="pN" placeholder="e.g. Mum" maxlength="30" required><label for="pT">What about?</label><select id="pT"></select><button class="btn y" type="submit">Log it · +30 XP</button></form><ul class="log" id="log"></ul></section>
+</div>
+</div></div></div>
+</section>
+</main>
+
+<nav class="bnav" aria-label="Main"><a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a href="#quiz" data-v="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Quiz</span></a><a href="#learn" data-v="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/></svg><span>Learn</span></a><a href="#quests" data-v="quests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z"/></svg><span>Quests</span><i class="dot qcount"></i></a><a href="#achievements" data-v="achievements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4c0 3 1 5 3 5M17 6h3c0 3-1 5-3 5"/></svg><span>Achievements</span></a></nav>
+<dialog id="rst" aria-labelledby="rstH"><form method="dialog"><span class="mas"><img src="m/nimbus-face.png" alt="" decoding="async"></span><h3 id="rstH">Restart Mission C?</h3><p>This clears all progress on this device: XP, badges, quiz result and quests. Use it when passing the phone to someone new.</p><div class="rb"><button class="btn" value="cancel">Cancel</button><button class="btn y" value="ok" id="rstOk">Yes, restart</button></div></form></dialog>
+<div id="bsheet"></div>
+<div class="toast hide" id="bb" role="status"><span class="mas" id="bbM"><img src="m/nimbus-face.png" alt="" decoding="async"></span><span><b id="bbn">Nimbus</b><span id="bbt"></span></span><button id="bbx" aria-label="Hide message">×</button></div>
+
+<footer><div class="wrap">
+<div class="cols">
+<div><p class="hand">Mission C</p><p>A Team 1 toolkit for Singapore Cancer Society · Design for Impact 2026.</p><p>Questions about cancer? Singapore Cancer Society helpline: 1800-727-3333, Monday to Friday, 9am to 5.30pm.</p></div>
+<div><p class="hand">Sources</p><ol>
+<li><a href="https://www.who.int/news-room/fact-sheets/detail/cancer">WHO cancer fact sheet</a></li>
+<li><a href="https://www.cdc.gov/hpv/about/cancers-caused-by-hpv.html">CDC: cancers caused by HPV</a></li>
+<li><a href="https://mothership.sg/2026/01/cancer-diagnoses-young-adults/">Singapore Cancer Registry 2023 report coverage</a></li>
+<li><a href="https://www.healthhub.sg/programmes/Screen_for_Life/screening-journey">HealthHub: screening by age</a></li>
+<li><a href="https://www.nccs.com.sg/your-care/about-cancer/cancer-statistics">NCCS: cancer statistics in Singapore</a></li>
+<li><a href="https://mothership.sg/2026/01/cancer-diagnoses-young-adults/">Most common cancers by age, Singapore Cancer Registry 2023</a></li>
+<li><a href="https://www.nccs.com.sg/symptoms-treatments/liver-cancer">NCCS: liver cancer</a></li>
+<li><a href="https://www.nhcs.com.sg/patient-care/conditions-treatments/nasopharyngeal-cancer/causes-risk-factors">SingHealth: nose cancer risk factors</a></li>
+<li><a href="https://www.healthhub.sg/a-z/diseases-and-conditions/testicular-cancer-nccs">HealthHub: testicular cancer</a></li>
+</ol></div>
+</div>
+<div class="rstband"><div><b>Trying the prototype?</b><span>Hand the phone to the next person with a clean slate.</span></div><button class="btn y" data-reset>↺ Restart Mission C</button></div>
+<p class="disc"><b>Please note:</b> Mission C is for learning, not medical advice. For anything about your own health, talk to your campus health centre or a GP.</p>
+</div></footer>
+
+<script>
+{
+const MS={"sunny": "\u003cimg src=\"m/sunny.png\" alt=\"\" loading=\"lazy\" decoding=\"async\">", "dash": "\u003cimg src=\"m/dash.png\" alt=\"\" loading=\"lazy\" decoding=\"async\">", "daisy": "\u003cimg src=\"m/daisy.png\" alt=\"\" loading=\"lazy\" decoding=\"async\">", "noah": "\u003cimg src=\"m/noah.png\" alt=\"\" loading=\"lazy\" decoding=\"async\">", "nimbus": "\u003cimg src=\"m/nimbus.png\" alt=\"\" loading=\"lazy\" decoding=\"async\">", "lovely": "\u003cimg src=\"m/lovely.png\" alt=\"\" loading=\"lazy\" decoding=\"async\">"},MSF={"sunny": "\u003cimg src=\"m/sunny-face.png\" alt=\"\" decoding=\"async\">", "dash": "\u003cimg src=\"m/dash-face.png\" alt=\"\" decoding=\"async\">", "daisy": "\u003cimg src=\"m/daisy-face.png\" alt=\"\" decoding=\"async\">", "noah": "\u003cimg src=\"m/noah-face.png\" alt=\"\" decoding=\"async\">", "nimbus": "\u003cimg src=\"m/nimbus-face.png\" alt=\"\" decoding=\"async\">", "lovely": "\u003cimg src=\"m/lovely-face.png\" alt=\"\" decoding=\"async\">"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('cs_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('cs_'+k,JSON.stringify(v))}catch(e){}}};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const isPhone=()=>matchMedia('(max-width:720px)').matches;
+
+/* state */
+const S0={xp:0,off:0,persona:null,score:0,ans:[],custom:[],extra:[],qs:{},done:{},badges:[],pass:[],mbest:0,mright:0,mplays:0,sub:'comic',bseen:[]};
+let S=Object.assign({},S0,store.get('state',{}));
+const save=()=>store.set('state',S);
+function dkey(off){const d=new Date();d.setDate(d.getDate()+(off??S.off));return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+const today=()=>dkey();
+
+/* Nimbus speaking */
+let sayT=0;
+function say(t,anim){const bb=$('#bb');$('#bbt').textContent=t;bb.classList.remove('hide');const m=$('#me');if(anim){m.classList.remove('hop','wob');void m.offsetWidth;m.classList.add(anim)}clearTimeout(sayT);sayT=setTimeout(()=>bb.classList.add('hide'),isPhone()?3800:5500)}
+$('#bbx').addEventListener('click',()=>$('#bb').classList.add('hide'));
+function confetti(el){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=el?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0};const cx=r.left+r.width/2,cy=r.top+Math.min(r.height/2,200);const C=['#ffd45c','#b4ecd0','#ddcdfb','#ffd2a3','#ffc8d2'];for(let i=0;i<26;i++){const d=document.createElement('i');d.className='cf';d.style.left=cx+'px';d.style.top=cy+'px';d.style.background=C[i%5];const a=Math.random()*Math.PI*2,v=60+Math.random()*140;d.style.setProperty('--dx',Math.cos(a)*v+'px');d.style.setProperty('--dy',Math.sin(a)*v+80+'px');d.style.setProperty('--rt',(Math.random()*720-360)+'deg');document.body.appendChild(d);setTimeout(()=>d.remove(),1200)}}catch(e){}}
+
+/* levels and badges */
+const LV=[[0,'Health Rookie'],[100,'Habit Builder'],[250,'Shield Keeper'],[500,'Campus Champion'],[900,'Prevention Legend']];
+const lvOf=x=>{let i=0;LV.forEach((l,j)=>{if(x>=l[0])i=j});return i};
+const doneToday=()=>(S.done[today()]||[]).length;
+const totalDone=()=>Object.values(S.done).reduce((s,a)=>s+a.length,0);
+function streak(){let n=0;for(let o=S.off;o>S.off-400;o--){const k=dkey(o);if((S.done[k]||[]).length)n++;else if(o===S.off)continue;else break}return n}
+const learned=()=>(S.mplays||0)>0||!!S.comic||(S.bseen||[]).length>0||(S.bplays||0)>0;
+const BD=[['scr','Quiz done','Finish the quiz','nimbus',()=>!!S.persona],['top','Trailblazer','Score 17+ in the quiz','dash',()=>S.score>=17],['comic','Comic fan','Finish the comic','noah',()=>!!S.comic],['myth','Myth buster','8/10 in Myth or fact','sunny',()=>(S.mright||0)>=8],['body','Body expert','Explore the whole body','lovely',()=>!!S.bodyAll],['q1','First quest','Finish 1 quest','daisy',()=>totalDone()>=1],['q10','Quest master','Finish 10 quests','lovely',()=>totalDone()>=10],['st3','On a roll','3-day streak','dash',()=>streak()>=3],['own','Creator','Add your own quest','daisy',()=>S.custom.length>=1],['teach','Teacher','Teach 3 people','nimbus',()=>S.pass.length>=3],['all','All-rounder','Finish all 4 steps','lovely',()=>!!S.persona&&learned()&&totalDone()>0&&S.pass.length>0],['lv3','Shield keeper','Reach 250 XP','sunny',()=>S.xp>=250],['surg','Junior surgeon','Treat all 4 patients','daisy',()=>(S.surg||[]).length>=4]];
+function checkBadges(silent){const n=[];for(const b of BD){if(!S.badges.includes(b[0])&&b[4]()){S.badges.push(b[0]);n.push(b)}}if(n.length){save();if(!silent)n.forEach((b,i)=>setTimeout(()=>say('New badge: '+b[1]+'!','hop'),1500+i*2000))}}
+function addXP(n){const a=lvOf(S.xp);S.xp+=n;save();checkBadges();const b=lvOf(S.xp);if(b>a)setTimeout(()=>{say('Level up! You are now a '+LV[b][1]+'.','hop');confetti($('.pill.xp'))},900);renderAll()}
+
+/* quiz */
+const PER={
+T:{n:'The Proactive Trailblazer',m:'dash',mn:'Dash the go-getter',d:'You already have strong habits: you move, eat well, stay smoke-free and go for check-ups. Keep it going, and bring your friends along.'},
+U:{n:'The Busy Campus Hustler',m:'daisy',mn:'Daisy the foodie',d:'You\'re always on the go, so meals, breaks and check-ups get pushed to "later". Small habits that fit between classes will help you most.'},
+N:{n:'The Social Night-Owl',m:'noah',mn:'Noah the no-nonsense one',d:'You love being with friends, but late nights, drinks and smoke or vape offers add up. Your crowd can build better habits with you.'},
+H:{n:'The Chill Homebody',m:'sunny',mn:'Sunny the sun-safe star',d:'You like to keep things easy, which is great for rest. Moving more, wearing sunscreen and not skipping check-ups will make a big difference.'}};
+const Q=[
+{a:'Moving in the morning',k:'Morning',q:'It\'s morning. What\'s the first thing you do?',o:[['Go for a hike with friends at Mount Faber','T',3],['Sleep in. Nothing beats staying in bed','H',0],['Go for a run at the park','T',3],['Make my bed and get going','U',2]]},
+{a:'Sun safety',k:'Sun',q:'You\'re heading out. What do you do first?',o:[['Put on sunscreen','T',3],['Wear a cap. That should be enough','U',2],['Nothing, it\'s not that hot today','H',0],['I don\'t usually wear sunscreen','N',0]]},
+{a:'Healthy food',k:'Food',q:'It\'s lunchtime at the food court. What do you get?',o:[['Fried chicken and fries','N',1],['Plain chicken breast, gym style','U',2],['A bento with greens, protein and rice','T',3],['Nothing. I\'m too busy, I\'ll skip lunch','U',0]]},
+{a:'Saying no to smoking and vaping',k:'Smoking',q:'A friend asks you to join them for a quick smoke or vape.',o:[['No thanks, I\'ll grab a snack instead','T',3],['I\'m tempted. Maybe I\'ll try it','N',1],['Change the topic and slip away','H',2],['Sure, why not!','N',0]]},
+{a:'Breaks from sitting',k:'Sitting',q:'You\'ve been studying at your desk for hours. What now?',o:[['Get up, stretch and walk around','T',3],['Keep going until I\'m done','U',0],['Wait for someone else to take a break first','H',1],['Put my head down for a nap','H',1]]},
+{a:'Alcohol',k:'Drinks',q:'You\'re at a party. What do you drink?',o:[['Water','T',3],['A mocktail','N',3],['One or two alcoholic drinks','N',1],['Free alcohol? As much as I can!','N',0]]},
+{a:'Check-ups and vaccines',k:'Check-ups',q:'You\'re due for a check-up or vaccine. What do you do?',o:[['Book it and go on time','T',3],['Skip it. I\'m not sick','H',0],['I\'m too busy right now','U',0],['Only go if a doctor tells me to','H',1]]}];
+const TIP=['Fit in a 20-minute walk, or take the stairs between classes.','Keep a small SPF 30+ sunscreen in your bag for cloudy days too.','Pick the bento or add a veg side. Keep fried food as a treat.','Practise an easy "no thanks" for smoke and vape offers.','Stand up and stretch for 5 minutes every hour you study.','Swap one drink for water or a mocktail on nights out.','Check your HPV vaccine record on HealthHub, and remind your parents about screening.'];
+const REC=[['m','Take the stairs instead of the lift all day','mov'],['u','Pack a small SPF 30+ in your bag','sun'],['f','Pick a veg-heavy plate at the food court','nut'],['s','Stay smoke- and vape-free today','smk'],['d','Stand and stretch every hour you study','mov'],['p','Keep tonight alcohol-free, or alternate with water','alc'],['c','Check your HPV vaccine record on HealthHub','chk']];
+let qi=0,ans=[];
+function drawQ(){if(qi>=Q.length)return drawRes();const q=Q[qi];
+$('#qbox').innerHTML='<div class="qhead"><span>Question '+(qi+1)+' of 7 · '+q.k+'</span><span>'+Math.round(qi/7*100)+'% done</span></div><div class="bar"><i style="width:'+(qi/7*100)+'%"></i></div><p class="qt">'+q.q+'</p><div class="opts">'+q.o.map((o,i)=>'<button class="opt" data-i="'+i+'"><span class="n">'+(i+1)+'</span><span>'+o[0]+'</span></button>').join('')+'</div><div class="qfoot">'+(qi?'<button class="linkb" id="qPrev">← Back</button>':'<span></span>')+'<span class="small">Tap the answer that fits you best</span></div>'}
+function drawRes(){const sc=S.score,p=PER[S.persona];const pts=Q.map((q,i)=>q.o[S.ans[i]][2]);
+const good=Q.filter((q,i)=>pts[i]==3).map(q=>q.a),weakI=pts.map((v,i)=>[i,v]).filter(x=>x[1]<3).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+const top3=(weakI.length?weakI:[0,1,6]).slice(0,3);
+$('#qbox').innerHTML='<div class="rtop"><span class="av mas">'+MS[p.m]+'</span><div><span class="small" style="font-weight:800">You are…</span><h2>'+p.n+'</h2><span class="small">Your mascot: '+p.mn+'</span></div><div class="score"><b>'+Math.round(sc/21*100)+'%</b><span>healthy habits score<br>'+sc+' of 21 points</span></div></div><p style="font-size:18px">'+p.d+'</p><div class="sw"><div class="gd"><h3>You\'re doing well at</h3><ul>'+(good.length?good.map(g=>'<li>'+g+'</li>').join(''):'<li>Taking the quiz! That\'s step one.</li>')+'</ul></div><div class="wk"><h3>Room to grow</h3><ul>'+(weakI.length?weakI.map(i=>'<li>'+Q[i].a+'</li>').join(''):'<li>Nothing big. Keep it up!</li>')+'</ul></div></div><h3>Your 3 habits to try</h3><ul class="plan">'+top3.map((i,n)=>'<li><i>'+(n+1)+'</i><span>'+TIP[i]+'</span></li>').join('')+'</ul><div class="qfoot"><button class="btn y" id="addRec">Add these as quests</button><button class="linkb" id="retake">Retake the quiz</button></div>';
+$('#addRec').onclick=()=>{let n=0;top3.forEach(i=>{const r=REC[i];if(!S.extra.includes(r[0])){S.extra.push(r[0]);n++}});save();renderAll();location.hash='quests';say(n?'Added '+n+' quests picked for you!':'Those quests are already on your list.','hop')};
+$('#retake').onclick=()=>{qi=0;ans=[];drawQ()}}
+$('#qbox').addEventListener('click',e=>{if(e.target.id=='qPrev'){qi--;ans.pop();drawQ();return}const b=e.target.closest('.opt');if(!b||qi>=Q.length)return;ans[qi]=+b.dataset.i;qi++;
+if(qi>=Q.length){const first=!S.persona;let sc=0;const t={T:0,U:0,N:0,H:0};ans.forEach((a,i)=>{const o=Q[i].o[a];sc+=o[2];t[o[1]]++});const per=sc>=17?'T':['U','N','H'].sort((x,y)=>t[y]-t[x])[0];S.score=sc;S.ans=ans.slice();S.persona=per;save();drawRes();window.scrollTo(0,0);confetti($('#qbox'));S.lumiTap=0;save();{const m=$('#meTag');if(!m){$('#me').insertAdjacentHTML('beforeend','<span class="tag" id="meTag">click me!</span>')}}if(first){addXP(50)}else{checkBadges();renderAll()}drawBuddy();setTimeout(()=>say('Hi, I\'m '+BUD[PER[per].m].n+'! I\'m your buddy now. +'+(first?'50 XP for the quiz. ':'')+'Tap me up top any time for fun facts.','hop'),700);}else{drawQ();if(isPhone())$('#qbox').scrollIntoView({block:'start'})}});
+
+/* facts */
+const IC={
+vape:'<path d="M3 15h13v4H3zM18 15h1.5v4H18zM17 6c0 2 2 2 2 4M20 5c0 2 2 2 2 4"/><path d="M3 3l18 18"/>',
+food:'<path d="M3 12h18a9 9 0 0 1-18 0zM12 12c0-5 3-8 7-8-1 4-3 7-7 8zM8 12c-2-2-2-5 0-7 2 2 2 5 0 7z"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
+jab:'<path d="M18 2l4 4M20 4l-9 9M14 7l3 3M7 13l4 4-5 5-4-4zM9 11l4 4"/>',
+run:'<circle cx="14" cy="4" r="2"/><path d="M8 21l3-6 3 2v5M6 11l4-3 4 1 2 4 3 1M11 15l1-5"/>',
+moon:'<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>',
+look:'<circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L21 21M10 7v6M7 10h6"/>',
+clip:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3M8 11l2 2 4-4M8 17h8"/>'};
+const ic=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[k]+'</svg>';
+const CATS={all:'All',body:'Food & moving',life:'Vaping & drinking',sun:'Sun & vaccines',chk:'Check-ups'};
+const MOD=[
+['life','vape','Vaping','Vapes aren\'t "just water vapour"','They\'re illegal to buy, use or own in Singapore.','Vapes turn liquid into a mist with nicotine and harmful chemicals, like formaldehyde and tiny bits of metal. These irritate your lungs, and nicotine is addictive.','Stressed? Try slow breathing for a minute. Want to quit? Talk to your campus counsellor or HPB\'s I Quit programme.','var(--lw)'],
+['body','food','Food','Eat more fibre, less processed meat','Ham, sausages and luncheon meat can cause bowel cancer.','Processed meat is linked to bowel cancer, and sugary drinks add weight over time. Fibre from brown rice, oats, beans and vegetables keeps your gut healthy.','Pick brown rice or add a veg side. Keep oats and fruit in your room for quick, cheap meals.','var(--gw)'],
+['sun','sun','Sun','UV still reaches you on cloudy days','Up to 80% of UV can pass through light cloud.','UV damages skin on every skin tone. Sunburns now add up to a higher skin cancer risk later in life.','Put on SPF 30+ sunscreen every morning, like brushing your teeth. Reapply after sport.','var(--yw)'],
+['sun','jab','Vaccines','The HPV vaccine prevents cancer','It prevents over 90% of cancers caused by HPV.','HPV is very common in young adults. Years later it can cause cervical, throat, anal and penile cancers. The vaccine works for everyone.','Missed a dose at school? Ask your campus clinic or a GP. MediSave may help pay for it.','var(--lw)'],
+['body','run','Moving','Get up from long study sessions','About 150 minutes of activity a week lowers your risk of several cancers.','Moving often helps keep a healthy weight and balanced hormones, which lowers the risk of bowel, breast and womb cancers.','Walk to a coffee spot further away, take the stairs, or join a beginner sport club.','var(--ow)'],
+['life','moon','Alcohol & sleep','Less alcohol, more sleep','For cancer, no amount of alcohol is safe.','Your body turns alcohol into a chemical that damages your cells. Not sleeping enough makes it harder for your body to repair itself.','Have a glass of water between drinks, decide your limit before you go out, and aim for 7 to 8 hours of sleep.','var(--pw)'],
+['chk','look','Your body','Know what\'s normal for you','A change that lasts 3+ weeks? Get it checked.','Most early cancers don\'t hurt. See a GP for a lump, a mole that changes, bleeding that isn\'t normal, weight loss you can\'t explain, or a cough that won\'t go away.','Do a quick body check once a month. If something changes and stays, book a GP visit.','var(--gw)'],
+['chk','clip','Screening','Screening is for when you feel fine','Parents 50+ should do a FIT test every year.','Screening finds cancer early, or even before it starts. Women 25 and over who have ever had sex need cervical screening. Adults 50+ need a yearly FIT test. Women 50–69 need a mammogram every 2 years.','Ask your parents when they were last screened, and help them book through Healthier SG.','var(--yw)']];
+let cat='all';
+$('#filters').innerHTML=Object.entries(CATS).map(([k,v])=>'<button class="fb" data-c="'+k+'" aria-pressed="'+(k=='all')+'">'+v+'</button>').join('');
+function drawMods(){$('#mods').innerHTML=MOD.filter(m=>cat=='all'||m[0]==cat).map(m=>'<details class="card mod" style="--sh:'+m[7]+'"><summary><span class="ic" style="--sw:'+m[7]+'">'+ic(m[1])+'</span><span><span class="tg">'+m[2]+'</span><h3>'+m[3]+'</h3><span class="key">'+m[4]+'</span></span><span class="chev" aria-hidden="true">⌄</span></summary><div class="body"><p>'+m[5]+'</p><div class="try"><b>Try this</b>'+m[6]+'</div></div></details>').join('')}
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('.fb');if(!b)return;cat=b.dataset.c;document.querySelectorAll('.fb').forEach(x=>x.setAttribute('aria-pressed',x===b));drawMods()});
+const BUD={
+nimbus:{n:'Nimbus',f:["What are risk factors? Let's learn together! They're things that make cancer more likely, like smoking or sunburn.","Cancer starts when a cell's DNA gets damaged and the cell keeps copying itself out of control.","Up to half of all cancers can be prevented by everyday habits, says the WHO.","In Singaporeans under 30, lymphoid cancers (lymphomas and some leukaemias) are the most common.","Singapore's cancer death rate has dropped 21% since 2012. Finding cancer early works.","HPV causes throat cancer in men too. One vaccine protects everyone."]},
+sunny:{n:'Sunny',f:["Yoooo, have you remembered SPF? Use SPF 30+ and reapply every 2 hours outdoors.","Singapore's UV is high for most of the year, even on cloudy days.","UV damages skin on every skin tone, not just fair skin.","A tan is your skin reacting to UV damage. Tanning beds give off UV too.","Shade, a cap and sunglasses count as sun protection too. Combo them!"]},
+dash:{n:'Dash',f:["Shall we go for a run? Come on, pal! Aim for 150 minutes of activity a week.","150 minutes a week is about 22 minutes a day. A brisk walk to class counts!","Being active lowers your risk of bowel and breast cancer.","Been sitting for ages? Stand up and move for a few minutes every hour."]},
+daisy:{n:'Daisy',f:["Let's get lunch! Fill half your plate with fruit and veg.","Fibre from wholegrains, veg and fruit helps protect your bowel.","Ham, bacon, sausages and luncheon meat are linked to bowel cancer. Keep them occasional.","Swap sugary drinks for water. Extra body weight is linked to at least 13 kinds of cancer.","Go easy on salted fish and preserved veg. They're linked to nose cancer."]},
+noah:{n:'Noah',f:["Hey, read up on this: tobacco smoke has over 70 chemicals known to cause cancer. >:(","Vapes are illegal to buy, use or own in Singapore. And no, they're not just water vapour.","The WHO says no amount of alcohol is safe when it comes to cancer.","Your body turns alcohol into acetaldehyde, a chemical that damages DNA.","Smoking and drinking together raise mouth and throat cancer risk far more than either one alone.","Quitting smoking helps at any age. It's never too late."]},
+lovely:{n:'Lovely',f:["Have you tracked your habits today? Every quest counts!","Tell the women in your family: from age 50, a mammogram every 2 years.","Parents 50+ can do a FIT poo test at home every year to check for bowel cancer.","Ever had sex? Cervical screening starts at 25 with a Pap test every 3 years.","Guys aged 20 to 40: a 1-minute testicle self-check once a month can catch changes early.","Most early cancers don't hurt. A change that lasts over 3 weeks is worth a GP visit."]}};
+const buddy=()=>S.persona&&PER[S.persona]?PER[S.persona].m:'nimbus';
+const budI={};function budFact(){const k=buddy(),f=BUD[k].f;budI[k]=((budI[k]??Math.floor(Math.random()*f.length))+1)%f.length;return f[budI[k]]}
+function drawBuddy(){const k=buddy();if($('#me').dataset.k!==k){$('#me').dataset.k=k;$('#meM').innerHTML=MSF[k];$('#bbM').innerHTML=MSF[k];$('#bbn').textContent=BUD[k].n;$('#me').setAttribute('aria-label','Ask '+BUD[k].n+' for a fun fact')}}
+const DYK=['About 22 minutes of brisk walking a day lowers your risk of several cancers.','UV in Singapore is high on most days, even when it\'s cloudy.','Breast cancer is about 3 in 10 cancers in Singapore women.','HPV causes throat cancer in men too. One vaccine protects everyone.','Singapore\'s cancer death rate has dropped 21% since 2012. Finding it early works.','Parents 50+ can do a FIT test at home every year to check for bowel cancer.','Most early cancers don\'t hurt, so changes that last are worth checking.','Vapes are illegal to buy, use or own in Singapore.','Under 30, lymphomas and leukaemias are the most common cancers in Singapore.','Fibre from wholegrains and veg helps protect your bowel.'];
+let dy=Math.floor(Math.random()*DYK.length);
+function drawFact(){['#factT','#factT2'].forEach(id=>{const el=$(id);if(el)el.textContent=DYK[dy%DYK.length]})}
+['#factBtn2'].forEach(id=>$(id).addEventListener('click',e=>{dy++;drawFact();const b=e.currentTarget;b.classList.remove('flip');void b.offsetWidth;b.classList.add('flip');const t=b.querySelector('.clickme');if(t)t.textContent='again!'}));
+
+/* learn: comic */
+/* ---------- comic: Episode 1 ---------- */
+const INK='#24201d';
+const blob=(cx,cy,r,seed,fill,extra)=>{let s=seed*9301%233280,pts=[];for(let i=0;i<9;i++){s=(s*9301+49297)%233280;const a=i/9*Math.PI*2,rr=r*(.86+.24*(s/233280));pts.push([cx+Math.cos(a)*rr,cy+Math.sin(a)*rr])}let d='M'+pts[0].map(v=>v.toFixed(1)).join(' ');for(let i=0;i<9;i++){const p=pts[(i+1)%9],q=pts[i],m=[(q[0]+p[0])/2,(q[1]+p[1])/2];d+=' Q'+q[0].toFixed(1)+' '+q[1].toFixed(1)+' '+m[0].toFixed(1)+' '+m[1].toFixed(1)}return '<path d="'+d+'Z" fill="'+fill+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round" '+(extra||'')+'/>'};
+const cellSvg=(fill,nuc,bad)=>'<svg viewBox="0 0 60 60" aria-hidden="true">'+(bad?'<path d="M30 4l6 9 10-4 0 11 10 4-7 9 7 9-10 4 0 11-10-4-6 9-6-9-10 4 0-11-10-4 7-9-7-9 10-4 0-11 10 4z" fill="'+fill+'" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>':blob(30,30,25,fill.length*7,fill))+'<circle cx="30" cy="30" r="9" fill="'+nuc+'" stroke="'+INK+'" stroke-width="2.5"/></svg>';
+const helix=(w,h,marks)=>{let a='',b='',r='';const n=11;for(let i=0;i<=60;i++){const x=40+i*(w-80)/60,y1=h/2+Math.sin(i/60*Math.PI*4)*h*.28,y2=h/2-Math.sin(i/60*Math.PI*4)*h*.28;a+=(i?'L':'M')+x.toFixed(1)+' '+y1.toFixed(1);b+=(i?'L':'M')+x.toFixed(1)+' '+y2.toFixed(1)}for(let j=1;j<n*2;j++){const t=j/(n*2),x=40+t*(w-80),y1=h/2+Math.sin(t*Math.PI*4)*h*.28,y2=h/2-Math.sin(t*Math.PI*4)*h*.28;const c=['#ffd45c','#b4ecd0','#ddcdfb','#ffd2a3'][j%4];r+='<line x1="'+x.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+c+'" stroke-width="7" stroke-linecap="round"/><line x1="'+x.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+INK+'" stroke-width="1.5" stroke-dasharray="2 5"/>'}
+let m='';(marks||[]).forEach((k,i)=>{const x=40+(k.at)*(w-80),y=h/2;m+=k.fixed?'<g transform="translate('+x+' '+y+') rotate(-20)"><rect x="-22" y="-9" width="44" height="18" rx="6" fill="#ffd2a3" stroke="'+INK+'" stroke-width="2.5"/><circle cx="-8" cy="0" r="1.6" fill="'+INK+'"/><circle cx="0" cy="0" r="1.6" fill="'+INK+'"/><circle cx="8" cy="0" r="1.6" fill="'+INK+'"/></g>':'<g transform="translate('+x+' '+y+')"><path d="M0-34l8 18 19-8-8 18 19 8-19 6 6 20-17-12-10 18-4-20-20 4 14-14-16-12 20-2z" fill="#ff8fa3" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/><text y="5" text-anchor="middle" font-family="Gaegu,cursive" font-weight="700" font-size="12" fill="'+INK+'">DAMAGE</text></g>'});
+return '<svg viewBox="0 0 '+w+' '+h+'" class="hx" aria-hidden="true">'+r+'<path d="'+a+'" fill="none" stroke="'+INK+'" stroke-width="5" stroke-linecap="round"/><path d="'+b+'" fill="none" stroke="'+INK+'" stroke-width="5" stroke-linecap="round"/>'+m+'</svg>'};
+const ZOOM=[
+['You','Your body is made of about 30 trillion cells. Let\'s zoom in on your lungs.','<svg viewBox="0 0 600 340" aria-hidden="true"><circle cx="300" cy="62" r="38" fill="#ffe58f" stroke="'+INK+'" stroke-width="3.5"/><path d="M230 120q70-26 140 0l18 150q-88 26-176 0z" fill="#fff" stroke="'+INK+'" stroke-width="3.5" stroke-linejoin="round"/><path d="M296 140c-30 0-46 30-44 70 1 20 16 26 34 18 10-4 10-14 10-30zM304 140c30 0 46 30 44 70-1 20-16 26-34 18-10-4-10-14-10-30z" fill="#ffc8d2" stroke="'+INK+'" stroke-width="3"/><circle cx="335" cy="200" r="46" fill="none" stroke="'+INK+'" stroke-width="4" stroke-dasharray="8 6"/><path d="M368 233l40 40" stroke="'+INK+'" stroke-width="8" stroke-linecap="round"/><path d="M216 150l-40 70M384 150l40 70" stroke="'+INK+'" stroke-width="3.5" stroke-linecap="round"/></svg>'],
+['Organ','These are your lungs, an organ. Organs are made of tissues.','<svg viewBox="0 0 600 340" aria-hidden="true"><path d="M300 30v80M300 110l-40 40M300 110l40 40" stroke="'+INK+'" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M286 120c-80-10-140 70-130 160 4 34 40 40 76 26 40-16 54-40 54-90z" fill="#ffc8d2" stroke="'+INK+'" stroke-width="4"/><path d="M314 120c80-10 140 70 130 160-4 34-40 40-76 26-40-16-54-40-54-90z" fill="#ffc8d2" stroke="'+INK+'" stroke-width="4"/><circle cx="380" cy="230" r="40" fill="#fff6" stroke="'+INK+'" stroke-width="4" stroke-dasharray="8 6"/><text x="80" y="60" font-family="Gaegu,cursive" font-size="30" font-weight="700" fill="'+INK+'">lungs</text></svg>'],
+['Tissue','Tissue is lots of cells packed together, all doing the same job.','<svg viewBox="0 0 600 340" aria-hidden="true">'+(()=>{let o='';let k=0;for(let y=40;y<=300;y+=64)for(let x=40+(y/64%2)*32;x<=580;x+=64){o+=blob(x,y,30,++k,k==12?'#ffe58f':'#b4ecd0');o+='<circle cx="'+x+'" cy="'+y+'" r="8" fill="#ddcdfb" stroke="'+INK+'" stroke-width="2.5"/>'}return o})()+'</svg>'],
+['Cell','A cell! Cells are the building blocks of life. In the middle is the nucleus.','<svg viewBox="0 0 600 340" aria-hidden="true">'+blob(300,170,140,4,'#b4ecd0')+'<circle cx="300" cy="170" r="52" fill="#ddcdfb" stroke="'+INK+'" stroke-width="3.5"/><ellipse cx="210" cy="120" rx="26" ry="12" transform="rotate(-25 210 120)" fill="#ffd2a3" stroke="'+INK+'" stroke-width="3"/><ellipse cx="390" cy="240" rx="26" ry="12" transform="rotate(20 390 240)" fill="#ffd2a3" stroke="'+INK+'" stroke-width="3"/><ellipse cx="220" cy="240" rx="18" ry="9" fill="#ffd2a3" stroke="'+INK+'" stroke-width="3"/><path d="M352 150l90-70" stroke="'+INK+'" stroke-width="2.5"/><text x="446" y="76" font-family="Gaegu,cursive" font-size="28" font-weight="700" fill="'+INK+'">nucleus</text><text x="40" y="320" font-family="Gaegu,cursive" font-size="28" font-weight="700" fill="'+INK+'">a normal cell</text></svg>'],
+['DNA','Inside the nucleus is DNA: the instruction manual for every cell.',helix(600,340)]];
+const CREW=[['nimbus','What actually IS cancer?','It\'s when cells grow out of control. Keep reading to see how!'],['dash','Isn\'t that an old-people thing?','It\'s more common with age, but cases in under-40s are rising.'],['daisy','Can you catch it from someone?','Nope! Cancer isn\'t contagious. Some viruses, like HPV, can raise the risk though.'],['sunny','I\'d rather not know…','Knowing helps you protect yourself. Promise it\'s not scary!']];
+const HITS=[['sun','UV from the sun','UV rays can damage the DNA in your skin cells.','<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'],['smoke','Smoke and vapes','Tobacco smoke carries over 70 chemicals known to cause cancer.','<path d="M3 15h13v4H3zM18 15h1.5v4H18zM17 6c0 2 2 2 2 4M20 5c0 2 2 2 2 4"/>'],['alc','Alcohol','Your body turns alcohol into a chemical that damages DNA.','<path d="M7 3h10l-1 7a4 4 0 0 1-8 0zM12 14v6M8 21h8"/>'],['virus','HPV virus','HPV can change cell DNA and lead to cervical and throat cancers.','<circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/>'],['oops','Random copy mistakes','Every time a cell copies itself, small mistakes can happen.','<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/>']];
+let cp=0,cz=0,cdiv=0,chits=[],cgrow=0,crewSeen=new Set();
+const CP=[
+()=>({t:'It starts with a C',cap:'The crew just took the personality quiz, and now they have questions. Tap each one to hear what they\'re wondering.',body:'<div class="crew">'+CREW.map((c,i)=>'<button class="cm" data-crew="'+i+'"><span class="bub'+(crewSeen.has(i)?' on':'')+'"><span>'+c[1]+'</span></span><span class="mas">'+MS[c[0]]+'</span></button>').join('')+'<div class="cm lumi"><span class="bub on lb"><span>Erm, actually… it all starts with a <b>C</b>. Not cancer. A <b>cell</b>!</span></span><span class="mas">'+MS.noah+'</span></div></div>',hint:crewSeen.size<4?'Tap the crew ('+crewSeen.size+'/4)':'Ready? Tap Next to zoom in.'}),
+()=>({t:'Zoom in: '+ZOOM[cz][0],cap:ZOOM[cz][1],body:'<div class="zl" aria-label="Zoom level">'+ZOOM.map((z,i)=>'<span class="'+(i<=cz?'on':'')+'">'+z[0]+'</span>').join('<i>→</i>')+'</div><div class="zv pop">'+ZOOM[cz][2]+'</div>',ui:'<button class="btn y" data-cz="1"'+(cz>=4?' disabled':'')+'>'+(cz>=4?'You\'ve reached the DNA!':'Zoom in')+'</button>'+(cz?'<button class="btn s" data-cz="-1">Zoom out</button>':''),hint:cz<4?'Keep zooming ('+(cz+1)+'/5)':'Tap Next to see what DNA does.'}),
+()=>{const n=Math.min(2**cdiv,4);return {t:'What DNA does',cap:cdiv<3?'DNA tells each cell which proteins to make, and when to make new cells. Tap to watch a healthy cell divide.':'Healthy cells make just enough new cells to replace old ones, and then they <b>stop</b>.',body:'<div class="roles"><div><b>1</b>Tells the cell which proteins to make</div><div><b>2</b>Tells it when to make new cells, and when to stop</div></div><div class="cells">'+Array.from({length:n},()=>'<span class="cl pop">'+cellSvg('#b4ecd0','#ddcdfb')+'</span>').join('')+(cdiv>=3?'<span class="stop pop">STOP!<small>That\'s enough cells.</small></span>':'')+'</div>',ui:cdiv<3?'<button class="btn y" data-div="1">'+(cdiv==0?'Divide the cell':cdiv==1?'Divide again':'Divide again?')+'</button>':'<button class="btn s" data-div="0">Watch again</button>',hint:cdiv<3?'Tap to divide':'Next: what happens when DNA gets damaged?'}},
+()=>{const lost=chits.filter(h=>!h.fixed).length;return {t:'DAMAGE!',cap:!chits.length?'Things in daily life can damage DNA. Tap a cause to see what happens.':lost?'<b>Oh no.</b> The repair crew missed one. That cell now has broken instructions, and it might not know when to stop.':'<b>Phew!</b> Your cell\'s repair crew patched it up. Most damage gets fixed. But the more hits, the more chances one slips through.',body:helix(600,220,chits)+'<div class="hits">'+HITS.map((h,i)=>'<button class="hit" data-hit="'+i+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+h[3]+'</svg><span>'+h[1]+'</span></button>').join('')+'</div>'+(chits.length?'<p class="hfact"><b>'+HITS[chits[chits.length-1].src][1]+':</b> '+HITS[chits[chits.length-1].src][2]+'</p>':''),ui:chits.length?'<button class="btn s" data-hit="r">Reset the DNA</button>':'',hint:lost?'Next: what does a broken cell do?':'Tap the causes ('+chits.length+' hits)'}},
+()=>{const bad=Math.min(2**cgrow,32);return {t:'Cells start to pile up',cap:cgrow==0?'One cell has damaged DNA. It doesn\'t get the "stop" message. Tap to let time pass.':cgrow<5?'It keeps copying itself, and every copy has the same broken instructions…':'Over many years, the damaged cells pile up into a lump called a <b>tumour</b>. Cancer cells can also spread into nearby tissue.',body:'<div class="grow'+(cgrow>=5?' lump':'')+'"><div class="ok">'+Array.from({length:6},()=>'<span class="cl">'+cellSvg('#b4ecd0','#ddcdfb')+'</span>').join('')+'<span class="lab">Healthy cells: still 6</span></div><div class="bad">'+Array.from({length:bad},(_,i)=>'<span class="cl'+(i>=bad/2&&cgrow?' pop':'')+'">'+cellSvg('#ffc8d2','#ff8fa3',1)+'</span>').join('')+'<span class="lab">Damaged cells: '+bad+(cgrow>=5?' and counting':'')+'</span></div></div>',ui:cgrow<5?'<button class="btn y" data-grow="1">'+(cgrow==0?'Let time pass':'More time passes')+'</button>':'<button class="btn s" data-grow="0">Start over</button>',hint:cgrow<5?'Tap to fast-forward ('+cgrow+'/5)':'Last panel: the good news!'}},
+()=>({t:'The good news',cap:'Most cancers take years to develop. That gives you time to protect your cells and catch problems early.',body:'<ul class="shield">'+[['Sunscreen blocks UV','#ffe58f'],['No smoke or vapes','#ddcdfb'],['Less alcohol','#ffc8d2'],['The HPV vaccine','#b4ecd0'],['Screening finds changes early','#ffd2a3']].map(x=>'<li style="--c:'+x[1]+'"><i>✓</i>'+x[0]+'</li>').join('')+'</ul><div class="cm lumi end"><span class="bub on lb"><span>Small habits now = fewer DNA hits later. You\'ve got this!</span></span><span class="mas">'+MS.noah+'</span></div>',ui:'<a class="btn y" href="#quests">Protect your cells: do a quest</a><a class="btn" href="#facts">Find out more</a><button class="btn s" data-replay="1">Read again</button>',hint:'The end of Episode 1'})];
+function drawComic(dir){const p=CP[cp]();
+$('#comicBox').innerHTML='<div class="ctop"><span class="hand">Panel '+(cp+1)+' of '+CP.length+'</span><span class="tnav"><button class="ar" data-cnav="-1" aria-label="Previous panel"'+(cp?'':' disabled')+'>←</button><span class="dots">'+CP.map((_,i)=>'<button data-goto="'+i+'" class="'+(i==cp?'on':i<cp?'seen':'')+'" aria-label="Go to panel '+(i+1)+'"></button>').join('')+'</span><button class="ar" data-cnav="1" aria-label="Next panel"'+(cp<CP.length-1?'':' disabled')+'>→</button></span></div><div class="pframe'+(dir?' slide'+(dir>0?'r':'l'):'')+'" id="pframe"><div class="ptitle">'+p.t+'</div><div class="cap">'+p.cap+'</div><div class="pbody">'+p.body+'</div>'+(p.ui?'<div class="pui">'+p.ui+'</div>':'')+'</div><div class="cnav"><button class="btn s" data-cnav="-1"'+(cp?'':' disabled')+'>← Back</button><span class="small" style="font-weight:800">'+p.hint+'</span><button class="btn y s" data-cnav="1"'+(cp<CP.length-1?'':' disabled')+'>Next →</button></div>';
+if(cp==CP.length-1&&!S.comic){S.comic=1;save();addXP(20);confetti($('#comicBox'));say('Episode 1 done! +20 XP.','hop')}}
+function cgo(i){const d=i>cp?1:-1;cp=Math.max(0,Math.min(CP.length-1,i));drawComic(d);if(isPhone()){const r=$('#comicBox').getBoundingClientRect();if(r.top<60||r.top>innerHeight*.5)$('#comicBox').scrollIntoView({block:'start'})}}
+$('#comicBox').addEventListener('click',e=>{const t=e.target.closest('button,[data-to]');if(!t)return;const d=t.dataset;
+if(d.cnav){cgo(cp+ +d.cnav)}else if(d.goto){cgo(+d.goto)}
+else if(d.crew!==undefined){const i=+d.crew;crewSeen.add(i);drawComic();say(CREW[i][2],'hop')}
+else if(d.cz){cz=Math.max(0,Math.min(4,cz+ +d.cz));drawComic()}
+else if(d.div){cdiv=+d.div?cdiv+1:0;drawComic()}
+else if(d.hit){if(d.hit=='r')chits=[];else{const fixed=chits.filter(h=>h.fixed).length<2;chits.push({src:+d.hit,at:.12+Math.random()*.76,fixed});if(!fixed)say('That one slipped through the repair crew!','wob')}drawComic()}
+else if(d.grow){cgrow=+d.grow?cgrow+1:0;drawComic();if(cgrow==5)say('That pile of cells is what a tumour is.','wob')}
+else if(d.replay){cz=0;cdiv=0;chits=[];cgrow=0;crewSeen=new Set();cgo(0)}});
+(()=>{let x0=null,y0=0;const box=$('#comicBox');box.addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;x0=e.clientX;y0=e.clientY});box.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)cgo(cp+(dx<0?1:-1))})})();
+$('#comicBox').addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();cgo(cp+1)}if(e.key=='ArrowLeft'){e.preventDefault();cgo(cp-1)}});
+drawComic();
+
+
+/* learn: myth game */
+const MF=[
+['Vaping is harmless compared to cigarettes because it smells like mango.',0,'Fruity flavours hide nicotine and harmful chemicals. Vapes are addictive, and illegal to use or own in Singapore.'],
+['People with darker skin tones don\'t need sunscreen.',0,'Every skin tone can get UV damage. Skin cancer in darker skin is often spotted later, so protection still matters.'],
+['Cancer only affects older people, so my habits at 20 don\'t matter yet.',0,'Diagnoses in Singapore adults under 40 rose about a third in two decades. Habits you build now shape your risk for life.'],
+['The HPV vaccine is only for women.',0,'HPV also causes throat, anal and penile cancers. The vaccine protects every gender.'],
+['Using a tanning bed builds a "safe base tan" before a beach trip.',0,'There is no safe tan. Sunbeds are classed by the WHO as a cause of cancer.'],
+['A glass of wine a day protects you from cancer.',0,'For cancer, the WHO says no amount of alcohol is safe. Less is better.'],
+['A lump that doesn\'t hurt is nothing to worry about.',0,'Many early cancers are painless. A lump that stays for more than a few weeks should be checked.'],
+['If cancer runs in my family, nothing I do makes a difference.',0,'Most cancers are not mainly inherited. A family history is a reason to screen earlier and talk to a doctor.'],
+['You can skip sunscreen on a cloudy day.',0,'Up to 80% of UV can pass through light cloud, and UV in Singapore is high almost every day.'],
+['Antiperspirants cause breast cancer.',0,'Large studies have found no link between antiperspirants and breast cancer.'],
+['Eating fibre-rich foods like oats, beans and veg lowers your bowel cancer risk.',1,'Fibre keeps your gut healthy and is linked to lower bowel cancer risk.'],
+['Ham, sausages and luncheon meat are classed by the WHO as a cause of cancer.',1,'Processed meat is a known cause of bowel cancer. Keep it as an occasional thing.'],
+['E-vaporisers are illegal to buy, use or own in Singapore.',1,'Yes. It\'s an offence under Singapore law, with fines for possession and use.'],
+['Regular exercise lowers the risk of several cancers.',1,'About 150 minutes of moderate activity a week lowers the risk of bowel, breast and womb cancers, among others.'],
+['Men can get cancers caused by HPV.',1,'HPV causes throat, anal and penile cancers in men. The vaccine helps prevent them.'],
+['Most early cancers cause no pain.',1,'That\'s why changes that last, like a lump or a cough that won\'t go away, are worth a GP visit even if they don\'t hurt.'],
+['Screening can find cancer before you notice any symptoms.',1,'That\'s the point of screening: it catches cancer, or the changes before it, while you still feel fine.'],
+['Sunburns in your teens and twenties raise your skin cancer risk later.',1,'UV damage adds up over the years, so protecting your skin now really counts.']];
+const HEART=f=>'<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 21C6 17 2.5 13.6 2.5 9.3 2.5 6.4 4.8 4 7.6 4c1.8 0 3.4.9 4.4 2.4C13 4.9 14.6 4 16.4 4c2.8 0 5.1 2.4 5.1 5.3 0 4.3-3.5 7.7-9.5 11.7z" fill="'+(f?'#ff8fa3':'none')+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+const MGN=10,MGT=10000;
+let mg={st:'start'},raf=0;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function mgStartScr(){mg={st:'start'};cancelAnimationFrame(raf);
+$('#mg').innerHTML='<div class="mgs"><span class="mas mgm">'+MS.sunny+'</span><div><h3 class="mgt">Ready to play?</h3><ul class="rules"><li><b>10 statements</b>, one at a time</li><li><b>Swipe</b> the card, or tap: left for myth, right for fact</li><li><b>3 hearts</b>: a wrong answer costs one</li><li>Get answers right in a row for <b>bonus points</b></li></ul>'+(S.mbest?'<p class="small" style="font-weight:800">Your best: '+S.mbest+' points · '+S.mright+'/10 correct</p>':'')+'<div class="seg2" role="group" aria-label="Timer"><button data-mode="1" aria-pressed="'+(S.mgTimed!==0)+'">With timer (10s)</button><button data-mode="0" aria-pressed="'+(S.mgTimed===0)+'">No timer</button></div><button class="btn y big" data-g="start">Start the round</button></div></div>'}
+function hud(){return '<div class="hud"><span class="hearts" aria-label="'+mg.lives+' hearts left">'+[0,1,2].map(i=>HEART(i<mg.lives)).join('')+'</span><span>Card '+(mg.i+1)+'/'+MGN+'</span><span class="combo'+(mg.combo>1?' on':'')+'">'+(mg.combo>1?'Combo x'+Math.min(mg.combo,3):'No combo')+'</span><span class="pts">'+mg.score+' pts</span></div>'}
+function drawCard(){const c=mg.deck[mg.i];mg.st='play';
+$('#mg').innerHTML=hud()+(S.mgTimed!==0?'<div class="tbar"><i id="tbar"></i></div>':'')+'<div class="stage"><div class="scard" id="scard" tabindex="0" aria-label="Statement"><span class="stm l">MYTH</span><span class="stm r">FACT</span><span class="small" style="font-weight:800">Myth or fact?</span><q>'+c[0]+'</q><span class="small">Swipe or tap below</span></div></div><div class="ans"><button class="btn m" data-g="0">← Myth</button><button class="btn f" data-g="1">Fact →</button></div>';
+mg.t0=performance.now();mg.last=mg.t0;cancelAnimationFrame(raf);if(S.mgTimed===0){bindDrag();return}const tick=now=>{if(mg.st!='play')return;if(!($('#v-learn').classList.contains('on')&&$('#sub-myth').classList.contains('on'))||document.hidden)mg.t0+=now-mg.last;mg.last=now;const left=Math.max(0,MGT-(now-mg.t0));const b=$('#tbar');if(b){b.style.width=(left/MGT*100)+'%';b.classList.toggle('low',left<3000)}if(left<=0){answer(null);return}raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);bindDrag()}
+function answer(ch){if(mg.st!='play')return;mg.st='anim';cancelAnimationFrame(raf);const c=mg.deck[mg.i],left=S.mgTimed===0?0:Math.max(0,MGT-(performance.now()-mg.t0)),ok=ch!==null&&ch==c[1];let pts=0;
+if(ok){mg.combo++;pts=100*Math.min(mg.combo,3)+Math.round(left/100);mg.score+=pts}else{mg.combo=0;mg.lives--}
+mg.hist.push({c,ch,ok});const card=$('#scard');
+const reveal=()=>{mg.st='rev';const last=mg.i>=MGN-1||mg.lives<=0;
+$('#mg').innerHTML=hud()+(S.mgTimed!==0?'<div class="tbar"><i style="width:0"></i></div>':'')+'<div class="stage"><div class="scard '+(ok?'ok':'no')+' pop"><span class="vd">'+(ok?'Correct! +'+pts:ch===null?'Time\'s up!':'Nope!')+'</span><span class="small" style="font-weight:800">'+esc(c[0])+'</span><b class="is">It\'s a '+(c[1]?'fact':'myth')+'.</b><p>'+c[2]+'</p></div></div><div class="ans one"><button class="btn y" data-g="next">'+(last?'See my results':'Next card →')+'</button></div>';
+if(ok&&mg.combo==3)say('Combo x3! You\'re on fire.','hop');else if(!ok&&mg.lives==1)say('Last heart! Careful now.','wob');else if(ok&&Math.random()<.35)say(pick(['Nailed it!','Big brain energy.','Yes! Myth busted.']),'hop');else if(!ok&&Math.random()<.35)say(pick(['Tricky one! Read the why.','So close. Now you know!']),'wob');
+const n=$('[data-g=next]');if(n)n.focus({preventScroll:true})};
+if(card&&ch!==null&&!matchMedia('(prefers-reduced-motion: reduce)').matches){card.style.transition='transform .28s ease-in,opacity .28s';card.style.transform='translateX('+(ch?140:-140)+'%) rotate('+(ch?22:-22)+'deg)';card.style.opacity='0';setTimeout(reveal,260)}else reveal()}
+function mgEnd(){mg.st='end';const right=mg.hist.filter(h=>h.ok).length;const xp=right*3+(right==MGN?15:0);const nb=mg.score>(S.mbest||0);S.mbest=Math.max(S.mbest||0,mg.score);S.mright=Math.max(S.mright||0,right);S.mplays=(S.mplays||0)+1;save();
+const title=right>=10?'Myth Slayer':right>=8?'Fact Checker':right>=5?'Rumour Detective':'Rookie Sleuth';
+$('#mg').innerHTML='<div class="mgend"><span class="mas mgm">'+MS[right>=8?'lovely':right>=5?'dash':'noah']+'</span><div><span class="chip" style="background:var(--gw)">Round complete</span><h3 class="mgt">'+title+'</h3><div class="estat"><div><b>'+mg.score+'</b><span>points'+(nb?' · new best!':'')+'</span></div><div><b>'+right+'/'+mg.hist.length+'</b><span>correct</span></div><div><b>+'+xp+'</b><span>XP earned</span></div></div><div class="ctas" style="justify-content:center"><button class="btn y" data-g="start">Play again</button><a class="btn" href="#quests">Go to quests</a></div></div></div><h3 style="margin:22px 0 8px;text-align:left">Review your answers</h3><ol class="rev">'+mg.hist.map(h=>'<li class="'+(h.ok?'ok':'no')+'"><span class="mk">'+(h.ok?'✓':'✗')+'</span><span><b>'+esc(h.c[0])+'</b><br><span class="small">'+(h.c[1]?'Fact':'Myth')+'. '+h.c[2]+(h.ch===null?' (You ran out of time.)':'')+'</span></span></li>').join('')+'</ol>';
+if(right>=8)confetti($('#mg'));addXP(xp);say(right>=8?'Amazing round! +'+xp+' XP.':right>=5?'Solid round! +'+xp+' XP. Go again?':'Every round teaches you something. +'+xp+' XP.','hop')}
+function mgGo(){mg={st:'play',deck:shuffle(MF).slice(0,MGN),i:0,lives:3,score:0,combo:0,hist:[]};drawCard()}
+function bindDrag(){const el=$('#scard');if(!el)return;let x0=null,dx=0;
+el.addEventListener('pointerdown',e=>{if(mg.st!='play')return;x0=e.clientX;dx=0;el.setPointerCapture(e.pointerId);el.style.transition='none'});
+el.addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;el.style.transform='translateX('+dx+'px) rotate('+dx/18+'deg)';el.querySelector('.stm.l').style.opacity=Math.min(1,Math.max(0,-dx/90));el.querySelector('.stm.r').style.opacity=Math.min(1,Math.max(0,dx/90))});
+const up=()=>{if(x0===null)return;x0=null;if(Math.abs(dx)>90)answer(dx>0?1:0);else{el.style.transition='transform .2s';el.style.transform='';el.querySelectorAll('.stm').forEach(s=>s.style.opacity=0)}};
+el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)}
+$('#mg').addEventListener('click',e=>{const b=e.target.closest('[data-g],[data-mode]');if(!b)return;const g=b.dataset.g;
+if(b.dataset.mode!==undefined){S.mgTimed=+b.dataset.mode;save();mgStartScr();return}if(g=='start')mgGo();else if(g=='next'){mg.i++;if(mg.i>=MGN||mg.lives<=0)mgEnd();else drawCard()}else if(mg.st=='play')answer(+g)});
+document.addEventListener('keydown',e=>{if(!($('#v-learn').classList.contains('on')&&$('#sub-myth').classList.contains('on'))||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
+if(mg.st=='play'&&(e.key=='ArrowLeft'||e.key=='ArrowRight')){e.preventDefault();answer(e.key=='ArrowRight'?1:0)}
+else if(mg.st=='rev'&&(e.key=='Enter'||e.key==' ')&&document.activeElement.dataset.g!='next'){e.preventDefault();$('[data-g=next]').click()}});
+mgStartScr();
+
+
+/* learn: body explorer */
+/* ---------- learn: body explorer ---------- */
+const ORG=[
+["npc", "Back of the nose", 50.0, 11.8, "Nose cancer (nasopharyngeal cancer) is one of the most common cancers in young Singaporean men. It's more common in people of Southern Chinese heritage.", "EBV, a very common virus (most people who catch it never get cancer), lots of salted fish and preserved food, smoking, family history", "Don't smoke, go easy on salted and preserved food, and tell your doctor if it runs in your family", "A lump in the neck, a blocked nose or blood in your mucus on one side, or one ear that feels blocked, that doesn't go away", "a"],
+["mouth", "Mouth & throat", 50.0, 20.0, "Smoking, alcohol and HPV can all cause mouth and throat cancers. Smoking and drinking together raise the risk far more than either one alone.", "Smoking or vaping, drinking alcohol, HPV", "Stay smoke-free, drink less, get the HPV vaccine", "A mouth ulcer or a red or white patch that hasn't healed in 3 weeks, a hoarse voice, or trouble swallowing", "a"],
+["lymph", "Lymph nodes", 68.7, 27.1, "Lymphoid cancers (lymphomas and some leukaemias) are the most common cancers in Singaporeans under 30: about 3 in 10 cases in young men and 2 in 10 in young women.", "Mostly unknown. A few are linked to a weak immune system or to viruses like EBV", "There's no proven way to prevent most of them, so know your body and see a GP early", "A painless lump in your neck, armpit or groin that stays, drenching night sweats, fevers, or losing weight without trying", "a"],
+["lungs", "Lungs", 41.3, 29.6, "Lung cancer causes the most cancer deaths in Singapore men. It's the 3rd most common cancer in both men and women here.", "Smoking causes most lung cancers. Vaping, second-hand smoke and family history add risk", "Don't smoke or vape, and stay away from second-hand smoke. Quitting at any age helps", "A cough that lasts over 3 weeks, coughing up blood, getting out of breath easily, chest pain", "a"],
+["breast", "Breast", 60.7, 38.6, "Breast cancer is the most common cancer in Singapore women, about 3 in 10 cases. It's also the top cancer in women aged 30 to 39.", "Getting older, family history, alcohol, not moving much, extra weight", "Stay active, keep alcohol low, and learn how your breasts normally look and feel so you notice changes", "A new lump, dimpled skin, or a nipple that turns inward or leaks. Screening: a mammogram every 2 years from age 50 (age 40–49: ask your doctor)", "f"],
+["liver", "Liver", 42.7, 43.9, "Liver cancer is one of the top 3 cancer killers in Singapore men. Long-term hepatitis B or C infection is its main cause.", "Hepatitis B or C, heavy drinking, fatty liver from extra weight", "Singapore gives the hepatitis B vaccine at birth. If a family member has hepatitis B, get your own status checked. Drink less", "Often none early on. Later: yellow skin or eyes, pain under the right ribs, losing weight", "a"],
+["bowel", "Bowel", 59.3, 53.6, "Bowel (colorectal) cancer is the 2nd most common cancer in both men and women in Singapore. Rectal cancer in young men here is rising about 1.5% a year.", "Processed and red meat, low fibre, not moving much, extra weight, smoking, alcohol, family history", "Eat wholegrains, veg and fruit, and move every day. Age 50+: a FIT poo test kit every year (tell your parents!)", "Blood in your poo, a change in toilet habits that lasts over 3 weeks, losing weight without trying", "a"],
+["cervix", "Cervix", 50.0, 61.8, "Almost all cervical cancers are caused by a long-lasting infection with high-risk HPV, a very common virus.", "HPV infection, smoking", "Get the HPV vaccine. If you've ever had sex: a Pap test every 3 years at age 25–29, then an HPV test every 5 years from 30", "Bleeding after sex or between periods, or unusual discharge", "f"],
+["prostate", "Prostate", 50.0, 61.8, "Prostate cancer is the most common cancer in Singapore men, about 1 in 6 cases. Most are in men over 50.", "Getting older, family history", "There's no routine test for everyone. If your dad or brother had it, ask a doctor whether a PSA blood test suits you", "Usually none early on. Later: peeing often, a weak flow, blood in your pee", "m"],
+["testis", "Testicles", 50.0, 69.3, "Testicular cancer mostly affects men aged 20 to 40, so it's one to know at your age. Caught early, over 95% of men are cured.", "A testicle that didn't drop as a baby, family history", "Do a 1-minute self-check once a month, after a warm shower", "A painless lump or swelling, or a heavy feeling in the scrotum", "m"],
+["skin", "Skin", 18.0, 51.1, "UV from the sun damages skin cells on every skin tone, and Singapore's UV levels are high for most of the year.", "Sunburn, lots of time outdoors unprotected, tanning beds, many moles", "SPF 30+ sunscreen, reapplied every 2 hours outdoors, plus shade and a cap", "A new mole, or one that changes size, shape or colour, or a sore that won't heal", "a"]];
+const FIND=[["Sunburns raise the risk of cancer here.", "skin"], ["The most common cancer in Singapore women starts here.", "breast"], ["Smoking causes most cancers here.", "lungs"], ["Hepatitis B can lead to cancer here.", "liver"], ["A yearly FIT poo test checks for cancer here.", "bowel"], ["Almost all cancer here is caused by HPV.", "cervix"], ["The most common cancer in Singapore men starts here.", "prostate"], ["Men aged 20–40 should self-check here every month.", "testis"], ["The most common cancers in under-30s show up as lumps here.", "lymph"], ["A mouth ulcer that lasts over 3 weeks is a warning sign here.", "mouth"], ["Salted fish and the EBV virus are linked to cancer here.", "npc"]];
+const BODYSVG='<svg viewBox="0 0 300 560" aria-hidden="true"><g fill="#ffe9c9" stroke="#24201d" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M88 128c-14 4-22 14-26 30L40 330c-2 10 10 14 14 6l26-138"/><path d="M212 128c14 4 22 14 26 30l22 172c2 10-10 14-14 6l-26-138"/><path d="M106 350l-4 180c0 10 26 10 26 0l14-160"/><path d="M194 350l4 180c0 10-26 10-26 0l-14-160"/><path d="M135 94h30v34h-30z"/><path d="M88 128c20-10 42-12 62-12s42 2 62 12c8 58 6 139-8 232-18 14-90 14-108 0-14-93-16-174-8-232z"/><circle cx="150" cy="58" r="40"/></g><circle cx="136" cy="50" r="4" fill="#24201d"/><circle cx="164" cy="50" r="4" fill="#24201d"/><path d="M140 78q10 7 20 0" fill="none" stroke="#24201d" stroke-width="3" stroke-linecap="round"/><circle cx="122" cy="66" r="6" fill="#ff8f7a" opacity=".45"/><circle cx="178" cy="66" r="6" fill="#ff8f7a" opacity=".45"/><g stroke="#24201d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M144 142c-28-6-42 24-40 52 1 14 14 18 28 12 10-4 12-12 12-24z" fill="#ffc8d2"/><path d="M156 142c28-6 42 24 40 52-1 14-14 18-28 12-10-4-12-12-12-24z" fill="#ffc8d2"/><g class="fonly" fill="#f7cfa4"><ellipse cx="124" cy="214" rx="25" ry="19"/><ellipse cx="176" cy="214" rx="25" ry="19"/></g><path d="M104 238c22-10 58-8 66 6-6 16-44 22-66 10z" fill="#e8b48a"/><path d="M118 274c-10 0-12 52 0 56h64c12-4 10-56 0-56-8 0-8 12-32 12s-24-12-32-12z" fill="#ffd2a3"/><path d="M126 292c10 6 38 6 48 0M126 310c10 6 38 6 48 0" fill="none"/></g></svg>';
+let bmode='explore',bsel=null,bq=null;
+const bSex=()=>S.bsex||'f';const bOrgs=()=>ORG.filter(o=>o[8]=='a'||o[8]==bSex());
+function bodyDraw(){const sheet=bmode=='explore'&&!!bsel&&isPhone()&&!!$('#sub-body.on'),OR=bOrgs(),seen=(S.bseen||[]).filter(id=>OR.some(o=>o[0]==id));const ex=bmode=='explore';
+let side='';
+if(ex){const o=bsel&&ORG.find(x=>x[0]==bsel);side=o?'<div class="oinfo pop" role="dialog" aria-label="'+o[1]+'"><button class="oclose" data-b="close" aria-label="Close">×</button><span class="tg2">'+o[1]+'</span><p class="ofact">'+o[4]+'</p><dl><dt>What raises the risk</dt><dd>'+o[5]+'</dd><dt>How to protect it</dt><dd>'+o[6]+'</dd><dt>Warning signs to check</dt><dd>'+o[7]+'</dd></dl></div>':'<div class="oinfo empty"><span class="mas" style="width:90px">'+MS.lovely+'</span><p><b>Tap a glowing spot</b> on the body to learn about the cancer that can start there.</p></div>'}
+else{if(bq.i<bq.list.length){const f=bq.list[bq.i];side='<div class="oinfo"><span class="tg2">Find it! · '+(bq.i+1)+' of '+bq.list.length+'</span><p class="ofact" style="font-size:20px">'+f[0]+'</p>'+(bq.fb?'<p class="fbk '+(bq.ok?'ok':'no')+'">'+bq.fb+'</p><button class="btn y s" data-b="next">'+(bq.i==bq.list.length-1?'See score':'Next →')+'</button>':'<p class="small">Tap the right spot on the body.</p>')+'</div>'}else{side='<div class="oinfo pop"><span class="tg2">Finished!</span><p class="ofact" style="font-size:22px">You found '+bq.score+' of '+bq.list.length+'.</p><p>+'+bq.score*5+' XP</p><button class="btn y s" data-b="play">Play again</button> <button class="btn s" data-b="explore">Back to exploring</button></div>'}}
+$('#bodyBox').innerHTML='<div class="bmodes" role="group" aria-label="Mode"><button data-b="explore" aria-pressed="'+ex+'">Explore</button><button data-b="play" aria-pressed="'+!ex+'">Play: Find it!</button></div>'+(ex?'<p class="small" style="text-align:center;margin:8px 0 0;font-weight:800">Explored '+seen.length+' of '+OR.length+(seen.length>=OR.length?' · All done!':'')+'</p>':'')+
+'<div class="bsex" role="group" aria-label="Body"><span>Show body:</span><button data-sex="f" aria-pressed="'+(bSex()=='f')+'">Female</button><button data-sex="m" aria-pressed="'+(bSex()=='m')+'">Male</button></div><div class="bgrid'+(ex?'':' play')+'"><div class="bodyfig sx-'+bSex()+'">'+BODYSVG+OR.map(o=>{const st=ex?(o[0]==bsel?' on':seen.includes(o[0])?' seen':''):(bq&&bq.fb&&o[0]==bq.list[bq.i]?.[1]?' right':bq&&bq.fb&&o[0]==bq.pick&&!bq.ok?' wrong':'');return '<button class="hs'+st+(o[2]>55?' l':'')+'" style="left:'+o[2]+'%;top:'+o[3]+'%" data-org="'+o[0]+'" aria-label="'+o[1]+'"><span>'+(ex&&seen.includes(o[0])?'✓':'+')+'</span>'+(ex?'<em>'+o[1]+'</em>':'')+'</button>'}).join('')+'</div><div class="bside">'+(sheet?'<div class="oinfo empty"><p><b>'+ORG.find(x=>x[0]==bsel)[1]+'</b> is open below.</p></div>':side)+'</div></div>'+(ex?'<div class="ochips">'+OR.map(o=>'<button data-org="'+o[0]+'" class="'+(o[0]==bsel?'on':seen.includes(o[0])?'seen':'')+'">'+o[1]+'</button>').join('')+'</div>':'');const bs=$('#bsheet');if(bs){bs.innerHTML=sheet?'<div class="sheetbg" data-b="close"></div>'+side:'';document.documentElement.classList.toggle('sheet-open',sheet)}}
+function bodyClick(e){const t=e.target.closest('[data-org],[data-b],[data-sex]');if(!t)return;
+if(t.dataset.sex){S.bsex=t.dataset.sex;save();if(bsel&&!bOrgs().some(o=>o[0]==bsel))bsel=null;if(bmode=='play')bq={list:FIND.filter(f=>bOrgs().some(o=>o[0]==f[1])).sort(()=>Math.random()-.5).slice(0,5),i:0,score:0};bodyDraw();return}
+if(t.dataset.b=='close'){bsel=null;bodyDraw();return}
+if(t.dataset.b=='explore'){bmode='explore';bodyDraw();return}
+if(t.dataset.b=='play'){bmode='play';bq={list:FIND.filter(f=>bOrgs().some(o=>o[0]==f[1])).sort(()=>Math.random()-.5).slice(0,5),i:0,score:0};bodyDraw();return}
+if(t.dataset.b=='next'){bq.i++;bq.fb=null;bodyDraw();if(bq.i>=bq.list.length){S.bplays=(S.bplays||0)+1;save();if(bq.score)addXP(bq.score*5);if(bq.score>=4)confetti($('#bodyBox'));say(bq.score>=4?'Body expert! +'+bq.score*5+' XP':'Nice try! +'+bq.score*5+' XP','hop')}return}
+const id=t.dataset.org;if(!id)return;
+if(bmode=='explore'){bsel=id;S.bseen=S.bseen||[];if(!S.bseen.includes(id)){S.bseen.push(id);save();if(bOrgs().every(o=>S.bseen.includes(o[0]))&&!S.bodyAll){S.bodyAll=1;save();addXP(20);confetti($('#bodyBox'));say('You explored the whole body! +20 XP','hop')}else renderAll()}bodyDraw();if(isPhone()){const c=$('#bsheet .oclose');if(c)c.focus({preventScroll:true})}}
+else if(bq&&!bq.fb&&bq.i<bq.list.length){const ans=bq.list[bq.i][1];bq.pick=id;bq.ok=id==ans;if(bq.ok){bq.score++;bq.fb='Correct! It\'s the '+ORG.find(o=>o[0]==ans)[1].toLowerCase()+'.'}else bq.fb='Not quite. It\'s the '+ORG.find(o=>o[0]==ans)[1].toLowerCase()+'.';bodyDraw()}}
+$('#bodyBox').addEventListener('click',bodyClick);$('#bsheet').addEventListener('click',bodyClick);
+window.addEventListener('hashchange',()=>{if(bsel&&!$('#sub-body.on')){bsel=null;bodyDraw()}});
+bodyDraw();
+
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&bsel&&bmode=='explore'&&$('#sub-body.on')){bsel=null;bodyDraw()}});
+
+/* ---------- learn: surgery mini game ---------- */
+const PTS=[
+{id:'aisha',name:'Aisha',age:46,sex:'f',col:'#ffc8d2',org:'Breast',x:188,y:206,pain:1,
+ sym:'Found a small, painless lump in her left breast during her monthly self-check.',hist:'No family history. Drinks rarely.',
+ inv:{exam:['A firm, painless lump in the upper part of the left breast.','zone'],
+      xray:['Mammogram (an X-ray of the breast): a 1.5 cm lump in the upper outer left breast.','spot'],
+      ct:['No signs of spread to other organs.',null],
+      blood:['Normal. Blood tests can\'t find most early breast cancers.',null]},
+ path:{type:'Breast cancer',name:'Invasive ductal carcinoma',tissue:'Carcinoma',cells:'the cells lining the milk ducts',stage:1,stageTxt:'1.5 cm, no lymph nodes involved.',next:'Aisha had a lumpectomy (removing the lump with a little healthy tissue around it), usually followed by radiotherapy.',lesson:'Knowing how her breasts normally feel helped Aisha notice the change early. From age 50, women should have a mammogram every 2 years.'}},
+{id:'lim',name:'Mr Lim',age:63,sex:'m',col:'#ddcdfb',org:'Lungs',x:122,y:162,pain:3,
+ sym:'A cough for 2 months, and he coughed up a little blood last week.',hist:'Smoked a pack a day for 40 years. Quit 2 years ago.',
+ inv:{exam:['Breathing sounds a little quieter on the right side.',null],
+      xray:['Chest X-ray: a shadow in the upper right lung.','zone'],
+      ct:['CT scan: a 3 cm tumour in the upper right lung. One nearby lymph node looks enlarged.','spot'],
+      blood:['Mostly normal. There\'s no blood test that diagnoses lung cancer.',null]},
+ path:{type:'Lung cancer',name:'Adenocarcinoma',tissue:'Carcinoma',cells:'the mucus-making gland cells lining the airways',stage:2,stageTxt:'3 cm, and it has reached one nearby lymph node.',next:'Mr Lim had a lobectomy (removing that section of the lung) plus nearby lymph nodes, then chemotherapy.',lesson:'Smoking causes most lung cancers. A cough that lasts over 3 weeks, or coughing up blood, should always be checked.'}},
+{id:'raj',name:'Raj',age:55,sex:'m',col:'#ffd2a3',org:'Bowel',x:182,y:320,pain:2,
+ sym:'Blood in his poo and looser stools for 6 weeks. His yearly FIT test came back positive.',hist:'Eats processed meat most days. Rarely exercises.',
+ inv:{exam:['His belly feels normal. Many bowel cancers can\'t be felt.',null],
+      xray:['Plain X-rays don\'t show bowel tumours well. Try another test.',null],
+      ct:['CT scan: a thickened section of the large bowel, lower left side. No spread to the liver.','spot'],
+      blood:['Low iron (anaemia) from slow bleeding. A tumour marker (CEA) is slightly high.',null]},
+ path:{type:'Bowel (colorectal) cancer',name:'Adenocarcinoma',tissue:'Carcinoma',cells:'the gland cells lining the bowel',stage:2,stageTxt:'It has grown through the bowel wall, but no lymph nodes are involved.',next:'In real life, a colonoscopy (a camera into the bowel) finds it and takes a sample first. Raj then had that section of bowel removed.',lesson:'From 50, do a FIT poo test every year. Fibre, less processed meat and regular exercise lower your risk.'}},
+{id:'jun',name:'Jun',age:29,sex:'m',col:'#b4ecd0',org:'Skin',x:63,y:232,pain:0,
+ sym:'A mole on his upper right arm has changed shape and colour over a few months.',hist:'Plays outdoor sports. Rarely uses sunscreen. Had bad sunburns as a teen.',
+ inv:{exam:['A 7 mm mole with uneven edges and two colours. These are warning signs.','spot'],
+      xray:['Clear. Skin cancers sit on the surface, so look closely instead.',null],
+      ct:['No signs of spread.',null],
+      blood:['Normal.',null]},
+ path:{type:'Skin cancer',name:'Melanoma',tissue:'Melanoma',cells:'melanocytes, the cells that give skin its colour',stage:1,stageTxt:'Thin, and only in the skin.',next:'Jun had a wide local excision: removing the mole plus a margin of healthy skin around it.',lesson:'Use SPF 30+ and check your moles for changes in shape, colour or size. In Asians, melanoma often appears on the palms, soles or under nails, so check there too.'}}];
+const INV=[['exam','Physical exam','<path d="M6 3v6a4 4 0 0 0 8 0V3M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/>'],['xray','X-ray','<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 6v12M8 9h8M8 12h8M8 15h8"/>'],['ct','CT scan','<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>'],['blood','Blood test','<path d="M12 3c3 5 6 8 6 12a6 6 0 0 1-12 0c0-4 3-7 6-12z"/>']];
+const TOOLS=[['an','Anaesthesia','Puts the patient to sleep','<path d="M5 10a7 7 0 0 1 14 0v2H5zM8 12v3a4 4 0 0 0 8 0v-3"/>'],['scalpel','Scalpel','Make the incision','<path d="M3 21l9-9M12 12l7-7c1 1 1 3 0 4l-5 5z"/>'],['forceps','Forceps','Remove the tumour','<path d="M6 3l6 12M18 3l-6 12M12 15v6"/>'],['stitch','Stitches','Close up','<path d="M4 12c2-4 4-4 6 0s4 4 6 0 4-4 4-4M6 9v6M12 9v6M18 9v6"/>']];
+const STG=[[1,'Small and only where it started.'],[2,'Bigger, or has reached a few nearby lymph nodes.'],[3,'Bigger, or spread into nearby tissue and more lymph nodes.'],[4,'Spread to other parts of the body.']];
+let SG={p:null};
+function sgStart(id){const p=PTS.find(x=>x.id==id);SG={p,zone:false,spot:false,inv:{},tool:null,an:false,cut:false,out:false,closed:false,hp:100,pain:p.pain,msg:'Run some tests to find where the tumour is.'};surgDraw()}
+function sgStars(){return SG.hp>=90?3:SG.hp>=60?2:1}
+function surgDraw(){const box=$('#surgBox');if(!box)return;const done=S.surg||[];
+if(!SG.p){box.innerHTML='<div class="sgintro"><p class="sgobj"><b>Your mission:</b> find the tumour, remove it safely, then read the lab report to learn what kind of cancer it was.</p><ol class="sghow"><li>Choose a patient</li><li>Find the tumour with tests</li><li>Operate</li><li>Read the pathology report</li></ol></div><div class="ptgrid">'+PTS.map(p=>'<button class="ptc" data-pt="'+p.id+'"><span class="av" style="background:'+p.col+'">'+p.name.replace('Mr ','')[0]+'</span><span class="ptx"><b>'+p.name+', '+p.age+'</b><span>'+p.sym+'</span></span><span class="go">'+(done.includes(p.id)?'✓ Treated · Again':'Treat →')+'</span></button>').join('')+'</div><p class="small sgnote">These patients are made up, and the game is simplified. In real life a whole team is involved, with biopsies and more tests.</p>';return}
+const p=SG.p;
+if(SG.phase=='path'){const r=p.path,st=sgStars();
+box.innerHTML='<div class="lab pop"><div class="labh"><span>Pathology report</span><span>Patient: '+p.name+', '+p.age+'</span></div><div class="stars" aria-label="'+st+' of 3 stars">'+'★'.repeat(st)+'<span>'+'★'.repeat(3-st)+'</span></div><p class="small" style="text-align:center;margin:0 0 10px">Surgery complete · Health left: '+SG.hp+'%</p><dl class="labd"><dt>Where</dt><dd>'+p.org+'</dd><dt>Diagnosis</dt><dd><b>'+r.type+'</b>: '+r.name+'</dd><dt>Started in</dt><dd>'+r.cells[0].toUpperCase()+r.cells.slice(1)+'</dd><dt>Stage</dt><dd><b>Stage '+r.stage+'.</b> '+r.stageTxt+'</dd><dt>What happened next</dt><dd>'+r.next+'</dd></dl><div class="lesson"><span class="mas">'+MSF.lovely+'</span><p><b>Lesson:</b> '+r.lesson+'</p></div></div>'+
+'<div class="sgedu"><div class="card ladder"><h3>The 4 stages of cancer</h3><ol>'+STG.map(s=>'<li class="'+(s[0]==r.stage?'on':'')+'"><b>Stage '+s[0]+'</b><span>'+s[1]+'</span></li>').join('')+'</ol><p class="small">Exact rules differ for each cancer. Surgery works best at early stages, which is why finding cancer early matters.</p></div>'+
+'<div class="card tissue"><h3>Cancers are named by where they start</h3><ul><li class="'+(r.tissue=='Carcinoma'?'on':'')+'"><b>Carcinoma</b><span>Cells lining organs and skin. The most common kind.</span></li><li><b>Sarcoma</b><span>Bone, muscle, fat.</span></li><li><b>Leukaemia &amp; lymphoma</b><span>Blood and immune cells.</span></li><li class="'+(r.tissue=='Melanoma'?'on':'')+'"><b>Melanoma</b><span>Pigment cells in the skin.</span></li></ul></div></div>'+
+'<div class="sgbtns"><button class="btn y" data-sg="list">Treat another patient</button> <button class="btn" data-sg="again">Try this one again</button></div>';return}
+const fz=SG.zone||SG.spot;
+const steps=[['Choose',1],['Find it',SG.spot],['Operate',SG.closed],['Report',0]];const cur=!SG.spot?1:2;
+box.innerHTML='<div class="sgtop"><ol class="sgsteps">'+steps.map((s,i)=>'<li class="'+(i<cur?'ok':i==cur?'on':'')+'">'+(i<cur?'✓ ':'')+s[0]+'</li>').join('')+'</ol>'+
+'<div class="meters"><div class="meter"><span>Health <b>'+SG.hp+'%</b></span><div class="hpb"><i style="width:'+SG.hp+'%"></i></div></div><div class="meter"><span>Pain <b>'+SG.pain+'/10</b></span><div class="painb"><i style="left:'+SG.pain*10+'%"></i></div></div></div></div>'+
+'<div class="sgmsg" role="status"><span class="mas">'+MSF.lovely+'</span><p>'+SG.msg+'</p></div>'+
+'<div class="sggrid"><aside class="ptcard"><div class="pth"><span class="av" style="background:'+p.col+'">'+p.name.replace('Mr ','')[0]+'</span><div><b>'+p.name+', '+p.age+'</b><span class="small">Patient profile</span></div></div><dl><dt>Symptoms</dt><dd>'+p.sym+'</dd><dt>History</dt><dd>'+p.hist+'</dd></dl>'+(Object.keys(SG.inv).length?'<h4>Test results</h4><ul class="res">'+INV.filter(v=>SG.inv[v[0]]).map(v=>'<li><b>'+v[1]+':</b> '+p.inv[v[0]][0]+'</li>').join('')+'</ul>':'')+'</aside>'+
+'<div class="opfig'+(SG.tool&&SG.tool!='an'?' aim':'')+'"><div class="bodyfig sx-'+p.sex+'">'+BODYSVG+'<svg class="ov" viewBox="0 0 300 560" aria-hidden="true">'+
+(SG.zone&&!SG.spot?'<circle cx="'+(p.x+10)+'" cy="'+(p.y-8)+'" r="46" class="zone"/>':'')+
+(SG.spot&&!SG.out?'<circle cx="'+p.x+'" cy="'+p.y+'" r="16" class="spot"/><circle cx="'+p.x+'" cy="'+p.y+'" r="7" class="tum"/>':'')+
+(SG.cut?'<path d="M'+(p.x-16)+' '+(p.y+12)+'l32 -4" class="cut"/>':'')+
+(SG.closed?'<path d="M'+(p.x-16)+' '+(p.y+12)+'l32 -4M'+(p.x-10)+' '+(p.y+6)+'v12M'+(p.x)+' '+(p.y+4)+'v12M'+(p.x+10)+' '+(p.y+3)+'v12" class="sut"/>':'')+
+'</svg><button class="opclick" data-sg="fig" aria-label="Use the selected tool on the body"></button></div></div>'+
+'<aside class="tools"><h4>Investigations</h4><div class="tg">'+INV.map(v=>'<button data-inv="'+v[0]+'" class="'+(SG.inv[v[0]]?'used':'')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+v[2]+'</svg>'+v[1]+(SG.inv[v[0]]?' ✓':'')+'</button>').join('')+'</div>'+
+'<h4>Surgical tools</h4><div class="tg">'+TOOLS.map(t=>{const dis=!SG.spot;return '<button data-tool="'+t[0]+'" aria-pressed="'+(SG.tool==t[0])+'"'+(dis?' disabled':'')+' class="'+((t[0]=='an'&&SG.an)||(t[0]=='scalpel'&&SG.cut)||(t[0]=='forceps'&&SG.out)?'used':'')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+t[3]+'</svg><span>'+t[1]+'<small>'+t[2]+'</small></span></button>'}).join('')+'</div>'+(SG.spot?'':'<p class="small">Tools unlock once you\'ve found the tumour.</p>')+'<button class="lnk" data-sg="list">← Choose another patient</button></aside></div>'}
+function sgFinish(){SG.phase='path';S.surg=S.surg||[];const first=!S.surg.includes(SG.p.id);if(first){S.surg.push(SG.p.id);save()}surgDraw();confetti($('#surgBox'));if(first)addXP(25);say(first?'Surgery complete! +25 XP. Read the lab report.':'Surgery complete! Read the lab report.','hop');const b=$('#surgBox');if(b)b.scrollIntoView({block:'start',behavior:'smooth'})}
+function sgHit(e){const fig=$('#surgBox .bodyfig').getBoundingClientRect();const x=(e.clientX-fig.left)/fig.width*300,y=(e.clientY-fig.top)/fig.height*560;return Math.hypot(x-SG.p.x,y-SG.p.y)<28}
+$('#surgBox').addEventListener('click',e=>{const t=e.target.closest('[data-pt],[data-sg],[data-inv],[data-tool]');if(!t)return;
+if(t.dataset.pt){sgStart(t.dataset.pt);$('#surgBox').scrollIntoView({block:'start',behavior:'smooth'});return}
+const g=t.dataset.sg;if(g=='list'){SG={p:null};surgDraw();return}if(g=='again'){sgStart(SG.p.id);return}
+const p=SG.p;
+if(t.dataset.inv){const k=t.dataset.inv,r=p.inv[k];SG.inv[k]=1;if(r[1]=='zone'&&!SG.spot){SG.zone=true;SG.msg=r[0]+' <b>Rough area marked.</b> Try a more detailed test to pinpoint it.'}else if(r[1]=='spot'){SG.spot=true;SG.msg=r[0]+' <b>Tumour found!</b> Now operate, starting with anaesthesia.'}else SG.msg=r[0]+(SG.spot?'':' <b>Keep looking.</b>');surgDraw();return}
+if(t.dataset.tool){const k=t.dataset.tool;if(k=='an'){if(SG.an){SG.msg='The patient is already asleep.'}else{SG.an=true;SG.pain=0;SG.msg='The patient is asleep and won\'t feel pain. Pick the scalpel and tap the tumour.'}SG.tool=null;surgDraw();return}
+SG.tool=k;SG.msg=k=='scalpel'?'Tap the tumour to make an incision.':k=='forceps'?'Tap the tumour to remove it.':'Tap the incision to stitch it closed.';surgDraw();return}
+if(g=='fig'){const tl=SG.tool;if(!tl){SG.msg='Pick a tool first.';surgDraw();return}const hit=sgHit(e);
+if(tl=='scalpel'){if(SG.cut){SG.msg='Already cut. Use the forceps next.'}else if(!SG.an){SG.pain=9;SG.hp=Math.max(10,SG.hp-20);SG.msg='Ouch! The patient was awake. Always give anaesthesia first.'}else if(!hit){SG.hp=Math.max(10,SG.hp-10);SG.msg='Wrong spot! That cut healthy tissue. Aim for the marked tumour.'}else{SG.cut=true;SG.tool=null;SG.msg='Clean incision. Now use the forceps to remove the tumour.'}}
+else if(tl=='forceps'){if(!SG.cut){SG.msg='Make an incision with the scalpel first.'}else if(!hit){SG.hp=Math.max(10,SG.hp-5);SG.msg='Missed! Aim for the tumour.'}else{SG.out=true;SG.tool=null;SG.msg='Tumour removed and sent to the lab. Now close up with stitches.'}}
+else if(tl=='stitch'){if(!SG.out){SG.msg=SG.cut?'Remove the tumour before closing up.':'There\'s nothing to close yet.'}else if(!hit){SG.msg='Stitch where you made the incision.'}else{SG.closed=true;SG.tool=null;SG.msg='All closed up. Great work, doctor!';surgDraw();setTimeout(sgFinish,900);return}}
+surgDraw()}});
+surgDraw();
+
+
+/* learn switcher */
+const SUBS=['comic','myth','body','surgery','facts'];
+function setSub(k,noScroll){if(!SUBS.includes(k))k='comic';S.sub=k;save();SUBS.forEach(x=>$('#sub-'+x).classList.toggle('on',x==k));document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sub==k))}
+$('#seg').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;if(location.hash.slice(1)!==b.dataset.sub)location.hash=b.dataset.sub;else setSub(b.dataset.sub)});
+
+/* quests */
+const QC={nut:['Food',25,'var(--gw)'],sun:['Sun',25,'var(--yw)'],mov:['Moving',30,'var(--ow)'],smk:['Smoke-free',25,'var(--lw)'],alc:['Alcohol',25,'var(--pw)'],chk:['Check-ups',30,'var(--lw)']};
+const BASE=[['b1','Drink 2 litres of water today','nut',20],['b2','Put on SPF 30+ before you head out','sun',25],['b3','Walk, cycle or work out for 30 minutes','mov',30],['b4','Swap a soda or energy drink for water or plain tea','nut',20],['b5','Eat 2 servings of fruit or vegetables','nut',25],['b6','Take a 5-minute stretch break every hour you study','mov',20]];
+$('#qCat').innerHTML=Object.entries(QC).map(([k,v])=>'<option value="'+k+'">'+v[0]+' (+'+v[1]+' XP)</option>').join('');
+function quests(){const ex=S.extra.map(id=>{const r=REC.find(x=>x[0]==id);return r?['r'+r[0],r[1],r[2],QC[r[2]][1]]:null}).filter(Boolean);const cu=S.custom.map(c=>[c.id,c.t,c.c,QC[c.c][1],1]);return ex.concat(BASE,cu)}
+const QM={nut:'daisy',sun:'sunny',mov:'dash',smk:'noah',alc:'noah',chk:'lovely'};
+function drawQuests(){const k=today(),dn=S.done[k]||[],all=quests(),todo=all.filter(q=>!dn.includes(q[0])),dq=all.filter(q=>dn.includes(q[0]));
+const row=(q,d)=>{const c=QC[q[2]];return '<li class="qr'+(d?' done':'')+'" style="--qc:'+c[2]+'"><span class="mas">'+MSF[QM[q[2]]||'nimbus']+'</span><span class="tx"><b>'+esc(q[1])+'</b><span class="qm"><span class="cat">'+c[0]+'</span>+'+q[3]+' XP'+(q[0][0]=='r'?' · Picked for you':'')+(q[4]?' · <button class="del" data-del="'+q[0]+'">Remove</button>':'')+'</span></span>'+(d?'<button class="undo" data-act="undo" data-q="'+q[0]+'">Undo</button>':'<button class="btn s" data-act="done" data-q="'+q[0]+'" aria-label="Done: '+esc(q[1])+'">Done ✓</button>')+'</li>'};
+$('#qList').innerHTML=(todo.length?'<h3 class="qh">To do <span>'+todo.length+'</span></h3><ul class="ql2">'+todo.map(q=>row(q,0)).join('')+'</ul>':'<div class="qall"><span class="mas">'+MSF.lovely+'</span><p><b>All done for today!</b> Come back tomorrow for fresh quests.</p></div>')+(dq.length?'<h3 class="qh">Done today <span>'+dq.length+'</span></h3><ul class="ql2 dn">'+dq.map(q=>row(q,1)).join('')+'</ul>':'')}
+function doQuest(id,el){const k=today();const d=S.done[k]=S.done[k]||[];if(d.includes(id))return;d.push(id);const q=quests().find(x=>x[0]==id);confetti(el);addXP(q?q[3]:20);say(pick(['Quest done! +'+(q?q[3]:20)+' XP','Nice one.','Your future self says thanks.']),'hop')}
+$('#qList').addEventListener('click',e=>{const dl=e.target.closest('[data-del]');if(dl){S.custom=S.custom.filter(x=>x.id!=dl.dataset.del);save();renderAll();return}
+const b=e.target.closest('[data-act]');if(!b)return;const id=b.dataset.q;
+if(b.dataset.act=='done'){doQuest(id,b.closest('.qr'));return}
+if(b.dataset.act=='undo'){const k=today(),d=S.done[k]||[],q=quests().find(x=>x[0]==id);S.done[k]=d.filter(x=>x!=id);S.xp=Math.max(0,S.xp-(q?q[3]:20));save();renderAll()}});
+$('#addQ').addEventListener('submit',e=>{e.preventDefault();const t=$('#qIn').value.trim().slice(0,70);if(!t)return;S.custom.push({id:'c'+Date.now().toString(36),t,c:$('#qCat').value});$('#qIn').value='';save();checkBadges();renderAll();say('Your quest is on the list!','hop')});
+
+$('#dQ').addEventListener('click',e=>{const b=e.target.closest('[data-dq]');if(!b)return;e.preventDefault();doQuest(b.dataset.dq,b)});
+
+/* teach 3 */
+const W={parent:['A parent (50+)',[['Ma, Pa, are you 50 or older? A FIT test checks for bowel cancer at home every year, and it\'s subsidised under Healthier SG. Can I help you get one?','Screening'],['Mum, when was your last mammogram? Women 50 and above should go every 2 years. I can help you book.','Screening']]],
+gran:['A grandparent',[['Ah Ma, if you find a lump, see blood, or lose weight without trying, tell me and we\'ll see the doctor together.','Warning signs'],['Ah Gong, a cough that lasts more than 3 weeks needs a doctor, okay?','Warning signs']]],
+friend:['A friend',[['Did you know HPV causes throat cancer in guys too? The vaccine protects everyone. Have you had yours?','HPV vaccine'],['Sunscreen even when it\'s cloudy! UV here is high almost every day. Want to share a bottle?','Sun safety']]],
+sib:['A sibling or partner',[['Let\'s exercise 150 minutes a week together. Three 50-minute sessions. In?','Moving more'],['Cervical screening starts at 25 if you\'ve ever had sex. It\'s quick and subsidised. Want me to come with you?','Screening']]]};
+let whoK='parent';
+const TOP=['Sun safety','HPV vaccine','No smoking or vaping','Alcohol','Food and fibre','Moving more','Warning signs','Screening'];
+function drawWho(){$('#who').innerHTML=Object.entries(W).map(([k,v])=>'<button type="button" role="radio" aria-checked="'+(k==whoK)+'" data-who="'+k+'">'+v[0]+'</button>').join('')}
+$('#who').addEventListener('click',e=>{const b=e.target.closest('[data-who]');if(!b)return;whoK=b.dataset.who;drawWho();drawMsgs()});drawWho();
+$('#pT').innerHTML=TOP.map(t=>'<option>'+t+'</option>').join('');
+function drawMsgs(){$('#msgs').innerHTML=W[whoK][1].map((m,i)=>'<div class="tmsg"><p>'+m[0]+'</p><div class="ta"><button class="btn y s" data-sh="'+i+'">Share</button><button class="btn s" data-c="'+i+'">Copy</button></div></div>').join('')}
+function prefill(i){const m=W[whoK][1][i];$('#pT').value=m[1];const n=$('#pN');if(!n.value)n.placeholder=whoK=='parent'?'e.g. Mum':whoK=='gran'?'e.g. Ah Ma':whoK=='friend'?'e.g. Wei Ling':'e.g. my sister'}
+$('#msgs').addEventListener('click',async e=>{const b=e.target.closest('[data-c],[data-sh]');if(!b)return;const i=+(b.dataset.c??b.dataset.sh),txt=W[whoK][1][i][0];prefill(i);
+if(b.dataset.sh!=null&&navigator.share){try{await navigator.share({text:txt+'\n\n(From Mission C)'});say('Sent? Log it in step 3 for +30 XP!','hop')}catch(err){}return}
+try{await navigator.clipboard.writeText(txt);b.textContent='Copied ✓';say('Copied! Paste it in a chat, then log it in step 3.','hop')}catch(err){b.textContent='Select & copy'}setTimeout(()=>{b.textContent=b.dataset.sh!=null?'Share':'Copy'},1800)});
+function drawPass(){const p=S.pass;$('#ring').innerHTML=[0,1,2].map(i=>'<span class="slot'+(p[i]?' on':'')+'">'+(p[i]?esc(p[i][0]).slice(0,1).toUpperCase():i+1)+'</span>').join('');$('#ringT').textContent=p.length>=3?'All 3 taught! 🎉':p.length+' of 3 taught';
+$('#log').innerHTML=p.map((x,i)=>'<li><span class="slot on">'+esc(x[0]).slice(0,1).toUpperCase()+'</span><span><b>'+esc(x[0])+'</b><small>'+esc(x[1])+'</small></span><button data-d="'+i+'" aria-label="Remove '+esc(x[0])+'">Remove</button></li>').join('')}
+$('#addP').addEventListener('submit',e=>{e.preventDefault();const n=$('#pN').value.trim().slice(0,30);if(!n)return;S.pass.push([n,$('#pT').value]);$('#pN').value='';save();addXP(30);say(S.pass.length==3?'Teach 3 done! You\'re a Teacher now.':'That\'s '+S.pass.length+' of 3. Who\'s next?','hop');if(S.pass.length==3)confetti($('#ring'))});
+$('#log').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;S.pass.splice(+b.dataset.d,1);save();renderAll()});
+
+/* home dashboard */
+const CREWHTML=document.querySelector('#heroArt .crewrow').innerHTML;
+function mission(){return [
+['quiz','Take the quiz','2 min · find your persona',!!S.persona,S.persona?PER[S.persona].n:''],
+['learn','Learn how cancer works','Comic, games or facts',learned(),learned()?'Started learning':''],
+['quests','Do a quest today','Small habits, every day',doneToday()>0,doneToday()?doneToday()+' done today':''],
+['teach','Teach 1 person','Pass it on',S.pass.length>0,S.pass.length?S.pass.length+' of 3 taught':'']]}
+function drawHome(){const m=mission(),n=m.filter(x=>x[3]).length,nx=m.find(x=>!x[3]);
+const SL=[['Take the quiz','2 minutes'],['Learn the basics','Comic, games or facts'],['Do a daily quest','Small habits'],['Teach someone','Pass it on']];
+$('#steps').innerHTML=m.map((s,i)=>'<li class="'+(s[3]?'done':s===nx?'next':'')+'"><a href="#'+s[0]+'"'+(s===nx?' aria-current="step"':'')+'><span class="dot">'+(s[3]?'✓':i+1)+'</span><span class="tlab"><b>'+SL[i][0]+'</b><span>'+(s[3]?'Done':SL[i][1])+'</span>'+(s===nx?'<em>Start →</em>':'')+'</span></a></li>').join('');
+$('#steps').style.setProperty('--fill',String(n>=4?100:Math.round(Math.max(0,n-0)/3*100)));
+$('#mProg').textContent=n+' of 4 done';
+const cta=$('#heroCta');if(!S.persona){cta.textContent='Start the 2-minute quiz';cta.href='#quiz'}else if(nx){cta.textContent='Next: '+nx[1].toLowerCase()+' →';cta.href='#'+nx[0]}else{cta.textContent='Go to today\'s quests';cta.href='#quests'}
+$('#hello').textContent=S.persona?n+' of 4 steps done':'For uni and poly students · 18–25';
+const p=S.persona&&PER[S.persona],art=$('#heroArt');
+$('.hero2').classList.toggle('ret',!!p);$('#heroH').innerHTML=p?'Welcome back! <mark>Keep it going.</mark>':'Future-proof your health <mark>between lectures.</mark>';$('#heroL').textContent=p?(nx?'Your next step is ready below.':'All 4 steps done. Keep your daily quests going!'):'Up to half of all cancers can be prevented by everyday habits. Build yours in 4 small steps.';
+if(p){if(art.dataset.p!==S.persona){art.dataset.p=S.persona;art.innerHTML='<div class="perhero"><span class="mas">'+MS[p.m]+'</span><div class="bub2"><span class="small">You are…</span><b>'+p.n.replace('The ','')+'</b><span>I\'m '+BUD[p.m].n+', your buddy. Tap me in the top corner for fun facts!</span><a href="#quiz" class="lnk">See your result</a></div></div>'}}
+else if(art.dataset.p){delete art.dataset.p;art.innerHTML='<div class="crewrow">'+CREWHTML+'</div>'}
+const i=lvOf(S.xp),nxl=LV[i+1],pct=nxl?Math.round((S.xp-LV[i][0])/(nxl[0]-LV[i][0])*100):100,st=streak();
+$('#dRank').textContent='Level '+(i+1)+' · '+LV[i][1];$('#dXP').textContent=S.xp+' XP';$('#dBar').style.width=pct+'%';$('#dNext').textContent=nxl?(nxl[0]-S.xp)+' XP to '+nxl[1]:'Top rank reached!';
+$('#dSt').textContent=st;$('#dBd').textContent=S.badges.length+'/'+BD.length;
+const k=today(),dn=S.done[k]||[],qs=quests();$('#dQn').textContent=dn.length+' of '+qs.length+' done';
+const show=qs.filter(q=>!dn.includes(q[0])).slice(0,3);
+$('#dQ').innerHTML=show.length?show.map(q=>'<li><div class="dqi"><span>'+esc(q[1])+'</span><button class="btn s" data-dq="'+q[0]+'" aria-label="Mark done: '+esc(q[1])+'">Done ✓</button></div></li>').join(''):'<li class="d"><a href="#quests"><i>✓</i><span>All of today\'s quests are done. Amazing!</span></a></li>'}
+
+/* achievements */
+function renderAch(){const i=lvOf(S.xp),cur=LV[i][0],nx=LV[i+1],pct=nx?Math.round((S.xp-cur)/(nx[0]-cur)*100):100;
+$('#lvB').textContent=LV[i][1];$('#lvF').style.width=pct+'%';$('#lvN').textContent=S.xp+' XP · '+(nx?(nx[0]-S.xp)+' XP to '+nx[1]:'Top rank!');
+$('#ranks').innerHTML=LV.map((l,j)=>'<span class="'+(j==i?'on':'')+'">'+l[1]+'</span>').join('');
+$('#badges').innerHTML=BD.map(b=>'<div class="bdg'+(S.badges.includes(b[0])?' on':'')+'"><div class="bm"><span class="mas">'+MSF[b[3]]+'</span></div><b>'+b[1]+'</b>'+b[2]+'</div>').join('');$('#bdgC').textContent=S.badges.length+' of '+BD.length;
+$('#earn').innerHTML=[['Finish the quiz','+50 XP',!!S.persona],['Read the comic','+20 XP',!!S.comic],['Myth or fact answers','+3 XP each',(S.mplays||0)>0],['Body explorer','+5 to +20 XP',(S.bseen||[]).length>0],['Each daily quest','+20 to 30 XP',totalDone()>0],['Teach someone','+30 XP each',S.pass.length>0]].map(x=>'<li class="'+(x[2]?'ok':'')+'"><i>'+(x[2]?'✓':'')+'</i><span>'+x[0]+'</span><b>'+x[1]+'</b></li>').join('')}
+function renderAll(){const i=lvOf(S.xp),qn=quests().length,dn=doneToday(),st=streak();
+$('#pXP').textContent=S.xp;$('#pStreak').textContent=st;
+document.querySelectorAll('.qcount').forEach(x=>x.textContent=qn-dn>0?String(qn-dn):'');
+$('#qDoneN').textContent=dn+' of '+qn;$('#qDayBar').style.width=(qn?dn/qn*100:0)+'%';$('#qSt').textContent=st+'-day streak';$('#qLv').textContent='Level '+(i+1)+' · '+S.xp+' XP';
+drawBuddy();drawHome();drawQuests();renderAch();drawPass()}
+
+/* routing */
+const VIEWS=['home','quiz','learn','quests','achievements'];
+const ALIAS={overview:'home',hub:'learn',rewards:'achievements'};
+function route(){let h=location.hash.slice(1);h=ALIAS[h]||h;let sub=null,jump=null;if(SUBS.includes(h)){sub=h;h='learn'}if(h=='teach'){jump='teach';h='achievements'}
+const v=VIEWS.includes(h)?h:'home';VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x==v));document.querySelectorAll('.tabs a,.bnav a').forEach(a=>{if(a.dataset.v==v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+if(v=='learn')setSub(sub||S.sub||'comic');
+if(jump)setTimeout(()=>document.getElementById(jump).scrollIntoView({block:'start'}),40);else if(sub&&isPhone())setTimeout(()=>$('#seg').scrollIntoView({block:'start'}),40);else window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+$('#me').addEventListener('click',()=>{say(budFact(),'hop');if(!S.lumiTap){S.lumiTap=1;save();$('#meTag').remove()}});
+if(S.lumiTap){const t=$('#meTag');if(t)t.remove()}
+$('#lvM').innerHTML=MS.lovely;
+
+if(S.persona)qi=Q.length;drawQ();drawMods();drawFact();drawMsgs();checkBadges(true);renderAll();route();
+/* restart (prototype) */
+function resetAll(){try{Object.keys(localStorage).filter(k=>k.startsWith('cs_')).forEach(k=>localStorage.removeItem(k));sessionStorage.setItem('cs_fresh','1')}catch(e){}
+try{history.scrollRestoration='manual';history.replaceState(null,'',location.pathname+location.search)}catch(e){}window.scrollTo(0,0);location.reload()}
+document.addEventListener('click',e=>{if(e.target.closest('[data-reset]')){const d=document.getElementById('rst');if(d&&d.showModal)d.showModal();else resetAll()}});
+document.getElementById('rst').addEventListener('close',()=>{if(document.getElementById('rst').returnValue=='ok')resetAll()});
+document.getElementById('rst').addEventListener('click',e=>{if(e.target===e.currentTarget)document.getElementById('rst').close('cancel')});
+try{if(sessionStorage.getItem('cs_fresh')){sessionStorage.removeItem('cs_fresh');window.scrollTo(0,0);setTimeout(()=>say('Fresh start! Everything has been reset. Take the quiz to begin.','hop'),500)}}catch(e){}
+}
+
+</script>
+</body>
+</html>
